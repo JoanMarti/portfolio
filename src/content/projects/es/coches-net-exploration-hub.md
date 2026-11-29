@@ -64,6 +64,10 @@ Además daba una señal más clara a la analítica: la sección que elegía cada
 
 ![La primera versión de la nueva home de Coches.net en un portátil, con accesos grandes por intención de compra](/projects/coches-net/home-v1.webp "La primera versión de la nueva home: un acceso grande por cada intención de compra, diseñada con SEO para que el tráfico de buscadores llegara a los anuncios y cada usuario entrara directamente en su sección.")
 
+La segunda versión mantuvo los accesos y convirtió la home en el punto de partida de cualquier visita. En escritorio sumó una vía clara para vender el coche, las tres razones para elegir Coches.net y la app. En móvil los accesos van primero, seguidos de coches para explorar, pruebas, noticias y reportajes, y enlaces de búsqueda por población, marca y combustible que llevan el tráfico de buscadores directamente a los anuncios adecuados.
+
+![La segunda versión de la home de Coches.net en escritorio y móvil: accesos grandes a coches de segunda mano, Km 0, vender tu coche, mejores ofertas, seminuevos, pruebas y novedades, industriales y todo sobre Coches.net, seguidos en móvil por anuncios, pruebas y noticias.](/projects/coches-net/home-v2.webp "Versión 2 en escritorio y móvil: los mismos accesos, más venta, contenido y enlaces de búsqueda por población, marca y combustible.")
+
 ## La solución
 
 Un nuevo hub de exploración, integrado en la navegación principal, que reúne:

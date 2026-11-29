@@ -64,6 +64,10 @@ Das gab auch der Analyse ein klareres Signal: Welchen Bereich jemand wählte, wu
 
 ![Die erste Version der neuen Coches.net-Startseite auf einem Laptop mit grossen Einstiegen nach Kaufabsicht](/projects/coches-net/home-v1.webp "Die erste Version der neuen Startseite: ein grosser Einstieg pro Kaufabsicht, mit SEO gestaltet, damit Suchtraffic die Inserate erreicht und Nutzer direkt in den richtigen Bereich gelangen.")
 
+Die zweite Version behielt die Einstiege und machte die Startseite zum Ausgangspunkt für jede Art von Besuch. Auf dem Desktop kamen ein klarer Weg zum Verkauf des eigenen Autos, die drei Gründe für Coches.net und die App dazu. Auf dem Handy stehen die Kacheln zuerst, danach Autos zum Stöbern, Tests, News und Reportagen sowie Suchlinks nach Stadt, Marke und Treibstoff, die Suchtraffic direkt zu den passenden Inseraten führen.
+
+![Die zweite Version der Coches.net-Startseite auf Desktop und Handy: grosse Einstiege für Occasionen, Km 0, Auto verkaufen, beste Angebote, Halbneue, Tests, Nutzfahrzeuge und alles über Coches.net, auf dem Handy gefolgt von Inseraten, Tests und News.](/projects/coches-net/home-v2.webp "Version 2 auf Desktop und Handy: dieselben Einstiege, dazu Verkauf, Inhalte und Suchlinks nach Stadt, Marke und Treibstoff.")
+
 ## Die Lösung
 
 Ein neuer Entdeckungsbereich in der Hauptnavigation, der Folgendes zusammenführt:
