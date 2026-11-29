@@ -35,6 +35,14 @@ metrics:
 
 Coches.net had plenty of listings and a search engine people used. The problem wasn’t usability, it was **growth**. Buying a car takes many sessions, but every visit started from scratch: search, open a listing, leave. Discovery, comparison and coming back weren’t supported anywhere.
 
+### The home I started from
+
+This was the home when I joined. Before looking at any numbers, I listed what I thought was keeping people from finding a car and from coming back. Each point became a hypothesis to check in the data.
+
+<figure class="annotated" aria-label="Home before the redesign, with five problems marked"><div class="ann-img"><div class="ann-box"><img src="/projects/coches-net/home-before.webp" alt="The previous Coches.net home: a large road photo with a search form for brand, model and maximum price, tabs for used, Km 0 and new cars, a my account link, and a row of suggested cheap cars below." loading="lazy" /><span class="ann-n" style="left:19.9%;top:33.6%">1</span><span class="ann-n" style="left:45.9%;top:25.3%">2</span><span class="ann-n" style="left:51.0%;top:48.6%">3</span><span class="ann-n" style="left:75.5%;top:65.8%">4</span><span class="ann-n" style="left:70.6%;top:5.8%">5</span></div></div><ol class="ann-list"><li><strong>One way in, and it needs a model</strong> The only entry was a search box asking for brand and model. Buyers who did not know the model yet had nowhere to start, which fits the data later: most people only looked at the best known brands.</li><li><strong>Buying intent hidden in small tabs</strong> Used, Km 0 and new cars sat in dark tabs above the form. The kind of car people wanted was the first decision, and it was the easiest to miss.</li><li><strong>A big photo, no content</strong> Half of the first screen was a road. Visitors coming from search engines with a clear intent landed on a generic page and had to start over.</li><li><strong>Suggestions that knew nothing about the visitor</strong> “You may be interested in” showed random cheap cars. Nothing reflected what the person had searched or opened before.</li><li><strong>No memory between visits</strong> Saved searches and favourites were hidden behind the account. Every visit started from zero, even though buying a car takes weeks.</li></ol></figure>
+
+Two hypotheses came out of this. People struggle to find a car because the home asks for a model before it helps them choose. And people do not come back because nothing they did is waiting for them. The first one led to the new home, the second one to the hub.
+
 ## Data before design
 
 I started with Adobe Analytics (session duration, feature usage, devices, page flows, favourites and drop-off points) to set a behavioural baseline:

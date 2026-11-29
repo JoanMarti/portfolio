@@ -35,6 +35,14 @@ metrics:
 
 Coches.net tenía muchos anuncios y un buscador que la gente usaba. El problema no era de usabilidad, era de **crecimiento**. Comprar un coche lleva muchas sesiones, pero cada visita empezaba de cero: buscar, abrir un anuncio, irse. Descubrir, comparar y volver no estaban pensados en ninguna parte.
 
+### La home de la que partí
+
+Así era la home cuando llegué. Antes de mirar ningún dato, apunté lo que creía que impedía a la gente encontrar un coche y volver. Cada punto se convirtió en una hipótesis que comprobar en los datos.
+
+<figure class="annotated" aria-label="Home antes del rediseño, con cinco problemas marcados"><div class="ann-img"><div class="ann-box"><img src="/projects/coches-net/home-before.webp" alt="La home anterior de Coches.net: una gran foto de carretera con un buscador de marca, modelo y precio máximo, pestañas para segunda mano, Km 0 y nuevos, un enlace a mi cuenta y debajo una fila de coches baratos sugeridos." loading="lazy" /><span class="ann-n" style="left:19.9%;top:33.6%">1</span><span class="ann-n" style="left:45.9%;top:25.3%">2</span><span class="ann-n" style="left:51.0%;top:48.6%">3</span><span class="ann-n" style="left:75.5%;top:65.8%">4</span><span class="ann-n" style="left:70.6%;top:5.8%">5</span></div></div><ol class="ann-list"><li><strong>Una sola entrada, y pide un modelo</strong> La única entrada era un buscador que pedía marca y modelo. Quien todavía no sabía qué modelo quería no tenía por dónde empezar, y encaja con lo que mostraron después los datos: la mayoría solo miraba las marcas más conocidas.</li><li><strong>La intención de compra, escondida en pestañas pequeñas</strong> Segunda mano, Km 0 y nuevos estaban en pestañas oscuras encima del buscador. El tipo de coche era la primera decisión y la más fácil de pasar por alto.</li><li><strong>Una foto grande, sin contenido</strong> La mitad de la primera pantalla era una carretera. Quien llegaba desde un buscador con una intención clara aterrizaba en una página genérica y tenía que empezar de cero.</li><li><strong>Sugerencias que no sabían nada del visitante</strong> «Te puede interesar» mostraba coches baratos al azar. Nada reflejaba lo que la persona había buscado o abierto antes.</li><li><strong>Sin memoria entre visitas</strong> Las búsquedas guardadas y los favoritos estaban escondidos detrás de la cuenta. Cada visita empezaba de cero, aunque comprar un coche lleva semanas.</li></ol></figure>
+
+De ahí salieron dos hipótesis. A la gente le cuesta encontrar un coche porque la home pide un modelo antes de ayudarle a elegir. Y no vuelve porque nada de lo que hizo le está esperando. La primera llevó a la nueva home y la segunda al hub.
+
 ## Primero los datos, después el diseño
 
 Empecé con Adobe Analytics (duración de las sesiones, uso de funciones, dispositivos, recorridos, favoritos y puntos de abandono) para fijar una línea base de comportamiento:
