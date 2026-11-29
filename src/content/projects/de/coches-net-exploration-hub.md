@@ -10,6 +10,10 @@ team: Product Owner, Entwicklungsteam und Analytics
 duration: "2 Jahre"
 tools: [Adobe Analytics, Figma, Guerrilla-Tests, A/B-Tests]
 cover: loop
+shot:
+  src: /projects/coches-net/home-v2-desktop.webp
+  alt: "Die Coches.net-Startseite auf dem Desktop mit grossen Einstiegen zu jeder vorgefilterten Inseratliste."
+fold: [2, 3]
 featured: true
 order: 5
 tldr:

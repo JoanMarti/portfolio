@@ -12,6 +12,10 @@ duration: "2 years 2 months"
 #   how the four metrics were measured, and whether +35% is customer or designer satisfaction (the old site said designers).
 tools: [Figma, Storybook, Confluence, Design tokens, CSS, Angular]
 cover: tenants
+shot:
+  src: /projects/crealogix/color-ui.webp
+  alt: "The colour system of the Crealogix design hub: brand, primary, secondary and tertiary scales with their transparent variants."
+fold: [2, 3, 5, 7, 8, 9, 10, 11]
 featured: true
 order: 3
 discipline: [product, visual]

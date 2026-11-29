@@ -10,6 +10,10 @@ team: "PM, 2 founders, 2 developers, an art world specialist and the marketing d
 duration: "6 months"
 tools: [Figma, User flows, Information architecture, UI library, Design specs, TestFlight]
 cover: ia
+shot:
+  src: /projects/smartstamp/home-v3.webp
+  alt: "The Smartstamp home on a phone: register artwork as the main action, quick actions to verify and transfer, and the collection below."
+fold: [2, 3, 4, 5, 6, 8, 9]
 featured: true
 order: 2
 discipline: [product, visual]

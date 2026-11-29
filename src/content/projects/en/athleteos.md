@@ -10,6 +10,9 @@ team: "Solo"
 duration: "Ongoing"
 tools: [Figma, Next.js, TypeScript, Supabase, Recharts, Claude Code]
 cover: signals
+shot:
+  src: /projects/athleteos/today.webp
+  alt: "The AthleteOS today view: readiness score, the recommended session and the signals behind it."
 featured: false
 order: 6
 kind: side-project

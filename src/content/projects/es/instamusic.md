@@ -10,6 +10,9 @@ team: Fundadores, desarrollo y diseño
 duration: Tres meses hasta el MVP
 tools: [Figma, Hotjar, Google Analytics, Typeform, Tests de guerrilla]
 cover: mood
+shot:
+  src: /projects/instamusic/screens/home.webp
+  alt: "La pantalla de inicio de Instamusic."
 featured: false
 order: 7
 tldr:

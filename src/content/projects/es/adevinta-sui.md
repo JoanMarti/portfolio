@@ -10,6 +10,10 @@ team: "Diseñadores y la comunidad frontend de los marketplaces"
 duration: "2 años"
 tools: [Sketch, Abstract, React, SUI Components]
 cover: layers
+shot:
+  src: /projects/adevinta-sui/sui-button-props.webp
+  alt: "El botón de SUI renderizado desde el paquete público en cuatro diseños y seis roles de color."
+fold: [3, 4, 5, 7, 8]
 featured: true
 order: 2.8
 tldr:

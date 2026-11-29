@@ -10,6 +10,10 @@ team: Interdisziplinäres Innovationsteam mit vier Personen
 duration: "5 Monate"
 tools: [Figma, Interviewauswertung, Journey Mapping, Moderierte Usability-Tests]
 cover: branching
+shot:
+  src: /projects/julius-baer-onboarding/jb-shot.webp
+  alt: "Die verfeinerte App: das finanzielle Leben mit Projektion und Ereignissen und die Anlage mit Strategie, Hebel und Bausteinen."
+fold: [3, 4, 5, 6, 7, 9]
 featured: true
 order: 4
 tldr:

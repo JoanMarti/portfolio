@@ -10,6 +10,9 @@ team: Founders, engineering and design
 duration: Three months to MVP
 tools: [Figma, Hotjar, Google Analytics, Typeform, Guerrilla testing]
 cover: mood
+shot:
+  src: /projects/instamusic/screens/home.webp
+  alt: "The Instamusic home screen."
 featured: false
 order: 7
 tldr:

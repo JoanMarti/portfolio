@@ -10,6 +10,9 @@ team: "Allein"
 duration: "Laufend"
 tools: [Figma, Next.js, TypeScript, Supabase, Recharts, Claude Code]
 cover: signals
+shot:
+  src: /projects/athleteos/today.webp
+  alt: "Die Ansicht Heute von AthleteOS: Bereitschaftswert, die empfohlene Einheit und die Signale dahinter."
 featured: false
 order: 6
 kind: side-project

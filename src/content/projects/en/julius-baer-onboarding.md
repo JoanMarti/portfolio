@@ -10,6 +10,10 @@ team: Four-person cross-functional innovation team
 duration: "5 months"
 tools: [Figma, Interview synthesis, Journey mapping, Moderated usability testing]
 cover: branching
+shot:
+  src: /projects/julius-baer-onboarding/jb-shot.webp
+  alt: "The refined app: the client’s financial life with projections and events, and the investment with strategy, leverage and building blocks."
+fold: [3, 4, 5, 6, 7, 9]
 featured: true
 order: 4
 tldr:

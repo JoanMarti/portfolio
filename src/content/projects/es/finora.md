@@ -10,6 +10,10 @@ team: "En solitario, diseñando y construyendo con Claude Code"
 duration: "Sept. a oct. 2026, 31 sprints"
 tools: [Figma, Flutter, Riverpod, Claude Code, GitHub Actions]
 cover: wealth
+shot:
+  src: /projects/finora/desktop-dashboard.webp
+  alt: "El panel de Finora en escritorio: patrimonio total, su evolución, puntuación de salud financiera y próximos pagos."
+fold: [4, 5, 6, 7, 8, 9, 10, 11, 12]
 featured: true
 order: 4.5
 kind: side-project

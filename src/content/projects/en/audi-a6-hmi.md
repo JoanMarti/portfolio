@@ -10,6 +10,10 @@ team: UX, HMI engineering, software and hardware teams
 duration: "8 months"
 tools: [Information architecture, Interaction design, Voice interaction, High-fidelity prototyping, Simulator testing]
 cover: hmi
+shot:
+  src: /projects/audi/home-screen.webp
+  alt: "The Audi A6 home screen in the car: tiles for navigation, settings, weather, radio, phone, car, media and help."
+fold: [4, 5, 7, 9]
 featured: false
 order: 8
 tldr:

@@ -10,6 +10,9 @@ team: "En solitario"
 duration: "En curso"
 tools: [Figma, Next.js, TypeScript, Supabase, Recharts, Claude Code]
 cover: signals
+shot:
+  src: /projects/athleteos/today.webp
+  alt: "La vista de hoy de AthleteOS: la puntuación de preparación, la sesión recomendada y las señales que la explican."
 featured: false
 order: 6
 kind: side-project

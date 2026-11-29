@@ -10,6 +10,10 @@ team: Equipo de innovación multidisciplinar de cuatro personas
 duration: "5 meses"
 tools: [Figma, Síntesis de entrevistas, Journey mapping, Tests de usabilidad moderados]
 cover: branching
+shot:
+  src: /projects/julius-baer-onboarding/jb-shot.webp
+  alt: "La app refinada: la vida financiera del cliente con proyección y eventos, y la inversión con estrategia, apalancamiento y piezas."
+fold: [3, 4, 5, 6, 7, 9]
 featured: true
 order: 4
 tldr:

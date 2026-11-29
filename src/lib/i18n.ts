@@ -81,6 +81,7 @@ const en = {
   cs: {
     allWork: 'All work',
     inShort: 'In short',
+    finalShot: 'The result',
     toc: 'On this page',
     tldr: ['Problem', 'What I did', 'Result'],
     facts: { client: 'Client', role: 'Role', team: 'Team', duration: 'Duration', year: 'Year', sector: 'Sector', tools: 'Tools', link: 'Link' },
@@ -195,6 +196,7 @@ const de: Dict = {
   cs: {
     allWork: 'Alle Projekte',
     inShort: 'Kurz gesagt',
+    finalShot: 'Das Ergebnis',
     toc: 'Auf dieser Seite',
     tldr: ['Problem', 'Was ich tat', 'Ergebnis'],
     facts: { client: 'Kunde', role: 'Rolle', team: 'Team', duration: 'Dauer', year: 'Jahr', sector: 'Branche', tools: 'Werkzeuge', link: 'Link' },
@@ -307,6 +309,7 @@ const es: Dict = {
   cs: {
     allWork: 'Todos los proyectos',
     inShort: 'En resumen',
+    finalShot: 'El resultado',
     toc: 'En esta página',
     tldr: ['Problema', 'Qué hice', 'Resultado'],
     facts: { client: 'Cliente', role: 'Rol', team: 'Equipo', duration: 'Duración', year: 'Año', sector: 'Sector', tools: 'Herramientas', link: 'Enlace' },

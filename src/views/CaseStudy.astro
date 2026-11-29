@@ -7,7 +7,7 @@ import Cover from '../components/Cover.astro';
 import Locked from '../components/Locked.astro';
 import { site } from '../data/site';
 import { writing } from '../data/writing';
-import { filled } from '../lib/url';
+import { filled, url } from '../lib/url';
 import { ui, href, langs, type Lang } from '../lib/i18n';
 import { getProjects, type Project } from '../lib/projects';
 import { accentFor } from '../data/accents';
@@ -60,6 +60,22 @@ const jsonLd = caseJsonLd({ d, lang, pageUrl, image: new URL(ogImage ?? '/og.png
     </div>
 
     <section class="overview wrap" aria-label={t.overview}>
+      <div class={`ov-main${d.shot ? ' has-shot' : ''}`}>
+        <div class="tldr">
+          <h2>{t.inShort}</h2>
+          <dl>
+            {d.tldr.map((x, n) => (
+              <div><dt>{t.tldr[n]}</dt><dd>{x}</dd></div>
+            ))}
+          </dl>
+        </div>
+        {d.shot && (
+          <figure class="shot">
+            <p class="shot-l">{t.finalShot}</p>
+            <a href={url(d.shot.src)}><img src={url(d.shot.src)} alt={d.shot.alt} decoding="async" /></a>
+          </figure>
+        )}
+      </div>
       <dl class="facts">
         {facts.map(([k, v]) => (
           <div><dt>{k}</dt><dd>{v}</dd></div>
@@ -71,15 +87,6 @@ const jsonLd = caseJsonLd({ d, lang, pageUrl, image: new URL(ogImage ?? '/og.png
           <div><dt>{t.facts.link}</dt><dd><a href={l.href} rel="noopener">{l.label}</a></dd></div>
         ))}
       </dl>
-
-      <div class="tldr">
-        <h2>{t.inShort}</h2>
-        <dl>
-          {d.tldr.map((x, n) => (
-            <div><dt>{t.tldr[n]}</dt><dd>{x}</dd></div>
-          ))}
-        </dl>
-      </div>
     </section>
 
     {d.metrics.length > 0 && (
@@ -129,6 +136,16 @@ const jsonLd = caseJsonLd({ d, lang, pageUrl, image: new URL(ogImage ?? '/og.png
       </a>
     </nav>
   </article>
+  <script>
+    const openTarget = () => {
+      const id = decodeURIComponent(location.hash.slice(1));
+      const el = id && document.getElementById(id);
+      const d = el?.closest('details');
+      if (d && !d.open) { d.open = true; el.scrollIntoView(); }
+    };
+    addEventListener('hashchange', openTarget);
+    openTarget();
+  </script>
 </Base>
 
 <style>
@@ -138,8 +155,14 @@ const jsonLd = caseJsonLd({ d, lang, pageUrl, image: new URL(ogImage ?? '/og.png
   .cs-head h1 { font-size: var(--step-4); letter-spacing: -0.025em; line-height: 1.04; max-width: 21ch; margin-top: 20px; }
   .lede { font-size: var(--step-1); line-height: 1.45; color: var(--muted); max-width: 50ch; margin-top: 24px; }
 
-  .overview { display: grid; grid-template-columns: 4fr 8fr; gap: clamp(32px, 5vw, 72px); margin-top: clamp(40px, 6vw, 72px); }
-  .facts { margin: 0; display: grid; gap: 18px; align-content: start; font-size: var(--step--1); }
+  .overview { margin-top: clamp(40px, 6vw, 72px); display: grid; gap: clamp(32px, 5vw, 56px); }
+  .ov-main { display: grid; gap: clamp(28px, 4vw, 56px); align-items: start; }
+  .ov-main.has-shot { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
+  .shot { margin: 0; background: #eceef1; border-radius: var(--radius-lg); padding: clamp(14px, 2vw, 22px); }
+  .shot-l { margin: 0 0 12px; font-size: 13px; font-weight: 650; color: #18212b; }
+  .shot a { display: block; }
+  .shot img { display: block; width: 100%; max-height: 560px; object-fit: contain; border-radius: 6px; }
+  .facts { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 18px 28px; padding-top: 24px; border-top: 1px solid var(--line); font-size: var(--step--1); }
   .facts dt { color: var(--muted); }
   .facts dd { margin: 2px 0 0; font-weight: 500; }
   .tldr { min-width: 0; }
@@ -152,6 +175,7 @@ const jsonLd = caseJsonLd({ d, lang, pageUrl, image: new URL(ogImage ?? '/og.png
     .overview { grid-template-columns: 1fr; }
     .facts { grid-template-columns: 1fr 1fr; }
     .tldr div { grid-template-columns: 1fr; gap: 4px; }
+    .ov-main.has-shot { grid-template-columns: 1fr; }
   }
 
   .impact { margin-top: clamp(56px, 8vw, 96px); }

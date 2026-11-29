@@ -10,6 +10,10 @@ team: "Allein, Design und Umsetzung mit Claude Code"
 duration: "Sept. bis Okt. 2026, 31 Sprints"
 tools: [Figma, Flutter, Riverpod, Claude Code, GitHub Actions]
 cover: wealth
+shot:
+  src: /projects/finora/desktop-dashboard.webp
+  alt: "Das Finora-Dashboard auf dem Desktop: Gesamtvermögen, seine Entwicklung, Finanzgesundheit und anstehende Zahlungen."
+fold: [4, 5, 6, 7, 8, 9, 10, 11, 12]
 featured: true
 order: 4.5
 kind: side-project
