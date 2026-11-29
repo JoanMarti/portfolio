@@ -64,9 +64,9 @@ It also gave the analytics a clearer signal: which section each visitor chose be
 
 ![The first version of the new Coches.net home on a laptop, with large entry points by buying intent](/projects/coches-net/home-v1.webp "The first version of the new home: one large entry point per buying intent, designed with SEO so search traffic reached the listings and users went straight into the right section.")
 
-The second version kept the entry points and turned the home into a starting point for every kind of visit. On desktop it added a clear way to sell a car, the three reasons to choose Coches.net and the app. On mobile the tiles come first, followed by cars to browse, road tests, news and reports, and search links by city, brand and fuel that bring search traffic straight to the right listings.
+The second version kept the entry points as the core of the navigation: each tile opens a listing that is already filtered, such as used cars, Km 0, nearly new or commercial vehicles, so the visitor lands on results instead of an empty search form. It added a clear way in for people selling their car. On mobile the same entry points sit in a compact grid at the top, before any other content.
 
-![The second version of the Coches.net home on desktop and mobile: large entry points for used cars, Km 0, selling your car, best deals, nearly new, road tests, commercial vehicles and everything about Coches.net, followed on mobile by car listings, road tests and news.](/projects/coches-net/home-v2.webp "Version 2 on desktop and mobile: the same entry points, plus selling, content and search links for each city, brand and fuel.")
+<figure class="devices"><div class="dev-d"><p class="dev-l">Desktop</p><img src="/projects/coches-net/home-v2-desktop.webp" alt="Desktop home with entry points to used cars, Km 0, sell your car, best deals, nearly new, road tests, commercial vehicles and everything about Coches.net." loading="lazy" /></div><div class="dev-m"><p class="dev-l">Mobile</p><img src="/projects/coches-net/home-v2-mobile.webp" alt="Mobile home with the same entry points stacked in a compact grid." loading="lazy" /></div><figcaption>Version 2 of the home: navigation by buying intent, with one large entry point to each pre-filtered listing.</figcaption></figure>
 
 ## The solution
 

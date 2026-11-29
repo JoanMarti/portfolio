@@ -558,3 +558,10 @@ body { overflow-wrap: break-word; }
 .prose .fm li { margin: 0 0 6px; font-size: 13px; line-height: 1.45; color: var(--muted); }
 @media (max-width: 900px) { .prose .fm { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 480px) { .prose .fm { grid-template-columns: 1fr; } }
+
+/* Same screen on desktop and mobile, labelled */
+.prose .devices { margin: 2em 0; max-width: none; display: grid; grid-template-columns: minmax(0, 3.1fr) minmax(0, 1fr); gap: 16px; align-items: start; background: #eceef1; border-radius: var(--radius-lg); padding: clamp(16px, 3vw, 32px); }
+.prose .devices img { display: block; width: 100%; border-radius: 6px; box-shadow: 0 1px 3px rgb(0 0 0 / .12); }
+.prose .dev-l { margin: 0 0 10px; font-size: 13px; font-weight: 650; color: #18212b; letter-spacing: .02em; }
+.prose .devices figcaption { grid-column: 1 / -1; margin-top: 4px; font-size: var(--step--1); color: #5a6570; }
+@media (max-width: 560px) { .prose .devices { grid-template-columns: 1fr; } .prose .dev-m { max-width: 220px; } }
