@@ -85,6 +85,31 @@ const tokenOf = r => r === '/' ? 'home' : r.replace(/^\\/|\\/$/g, '').replace(/\
 const main = document.getElementById('main');
 let current = null;
 
+// Page scripts from the site, run again each time a view is shown: the statement that lights up
+// word by word on scroll, and the light layers that lean toward the pointer.
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function lit() {{
+  const st = main.querySelector('.lit');
+  if (!st || calm) return;
+  const ws = st.querySelectorAll('.w'), r = st.getBoundingClientRect(), vh = innerHeight;
+  const p = Math.min(1, Math.max(0, (vh * 0.85 - r.top) / (r.height + vh * 0.35)));
+  const n = Math.round(p * ws.length);
+  ws.forEach((w, i) => w.classList.toggle('on', i < n));
+}}
+addEventListener('scroll', lit, {{ passive: true }});
+function initView() {{
+  const st = main.querySelector('.lit');
+  if (st && !calm) {{ st.classList.add('dim'); lit(); }}
+  const hero = main.querySelector('.hero');
+  const ls = [...main.querySelectorAll('.light i')];
+  if (hero && !calm && matchMedia('(pointer: fine)').matches) {{
+    hero.addEventListener('pointermove', (e) => {{
+      const x = e.clientX / innerWidth - 0.5, y = e.clientY / innerHeight - 0.5;
+      ls.forEach((l, i) => (l.style.translate = `${{x * (i + 1) * 30}}px ${{y * (i + 1) * 14}}px`));
+    }});
+  }}
+}}
+
 function show(path, anchor, push) {{
   if (!ROUTES[path]) path = '/';
   if (path !== current) {{
@@ -96,6 +121,7 @@ function show(path, anchor, push) {{
     main.querySelectorAll('img[data-img]').forEach(i => {{ i.src = IMGS[i.dataset.img]; }});
     document.title = ROUTES[path].title.replace(/&amp;/g, '&');
     main.classList.remove('enter'); void main.offsetWidth; main.classList.add('enter');
+    initView();
     document.querySelectorAll('.site-header nav a').forEach(a => {{
       const key = a.getAttribute('href');
       const bare = path.replace(/^\\/(de|es)\\//, '/');
@@ -104,7 +130,7 @@ function show(path, anchor, push) {{
     }});
   }}
   const target = anchor && document.getElementById(anchor);
-  if (target) target.scrollIntoView({{ block: 'start' }});
+  if (target) {{ const d = target.closest('details'); if (d) d.open = true; target.scrollIntoView({{ block: 'start' }}); }}
   else if (!anchor) window.scrollTo(0, 0);
   if (push) {{ try {{ history.replaceState(null, '', '#' + tokenOf(path)); }} catch (e) {{}} }}
 }}
@@ -115,7 +141,7 @@ document.addEventListener('click', e => {{
   const href = a.getAttribute('href');
   if (href.startsWith('#')) {{
     const el = document.getElementById(href.slice(1));
-    if (el) {{ e.preventDefault(); el.scrollIntoView({{ block: 'start' }}); }}
+    if (el) {{ e.preventDefault(); const d = el.closest('details'); if (d) d.open = true; el.scrollIntoView({{ block: 'start' }}); }}
     return;
   }}
   if (!href.startsWith('/') || href.startsWith('//')) return;
