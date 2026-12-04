@@ -22,7 +22,7 @@ interface Props {
 }
 const {
   lang, path, title, description = site.metaDescription[lang], current, alternates = [...langs],
-  seoTitle, image = '/og.png', imageAlt = `${site.name}, ${site.role}`, ogType = 'website', jsonLd,
+  seoTitle, image = '/og-home.png', imageAlt = `${site.name}, ${site.role}`, ogType = 'website', jsonLd,
 } = Astro.props;
 const t = ui[lang];
 const pageTitle = seoTitle ?? (title ? `${title}, ${site.name}` : site.metaTitle[lang]);
