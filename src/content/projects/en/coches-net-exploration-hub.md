@@ -19,7 +19,7 @@ order: 5
 tldr:
   - Car buyers on Coches.net searched, looked at a listing and left. Buying a car takes weeks of comparing, but the platform made people start from zero on every visit.
   - I designed an exploration hub in the main navigation that keeps saved searches, favourites, comparisons and personal recommendations in one place, and validated it with guerrilla tests and a staged A/B test.
-  - Unique users grew by 210%, average session time went from 50 to 90 seconds, and leads to dealers rose by 50%.
+  - Unique users grew by 210%, average session time went from 50 to 90 seconds, and leads to dealers rose by 25%.
 metrics:
   - value: "+210%"
     label: unique users
@@ -27,7 +27,7 @@ metrics:
   - value: "50s → 90s"
     label: average session time (+80%)
     method: A/B test, Adobe Analytics
-  - value: "+50%"
+  - value: "+25%"
     label: leads generated
     method: Lead events sent to dealers, A/B test
   - value: "+35%"
@@ -104,7 +104,7 @@ Instead of making buyers restart their search on every visit, the platform picks
 
 - **+210%** unique users
 - Average session time from **50 seconds to 1 minute 30** (+80%)
-- **+50%** leads to dealers
+- **+25%** leads to dealers
 - **+35%** use of favourites, with more return visits and more interaction with content
 
 ## Why it worked

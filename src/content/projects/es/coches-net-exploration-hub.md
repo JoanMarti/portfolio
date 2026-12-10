@@ -19,7 +19,7 @@ order: 5
 tldr:
   - En Coches.net los compradores buscaban, miraban un anuncio y se iban. Comprar un coche lleva semanas de comparar, pero la plataforma les hacía empezar de cero en cada visita.
   - Diseñé un hub de exploración en la navegación principal que reúne búsquedas guardadas, favoritos, comparaciones y recomendaciones personales, y lo validé con tests de guerrilla y un test A/B por fases.
-  - Los usuarios únicos crecieron un 210%, el tiempo medio de sesión pasó de 50 a 90 segundos y los leads para concesionarios subieron un 50%.
+  - Los usuarios únicos crecieron un 210%, el tiempo medio de sesión pasó de 50 a 90 segundos y los leads para concesionarios subieron un 25%.
 metrics:
   - value: "+210%"
     label: usuarios únicos
@@ -27,7 +27,7 @@ metrics:
   - value: "50 s → 90 s"
     label: tiempo medio de sesión (+80%)
     method: Test A/B, Adobe Analytics
-  - value: "+50%"
+  - value: "+25%"
     label: leads generados
     method: Eventos de lead enviados a concesionarios, test A/B
   - value: "+35%"
@@ -104,7 +104,7 @@ En lugar de obligar a los compradores a empezar de nuevo en cada visita, la plat
 
 - **+210%** de usuarios únicos
 - Tiempo medio de sesión de **50 segundos a 1 minuto y 30** (+80%)
-- **+50%** de leads para concesionarios
+- **+25%** de leads para concesionarios
 - **+35%** de uso de favoritos, con más visitas recurrentes y más interacción con el contenido
 
 ## Por qué funcionó

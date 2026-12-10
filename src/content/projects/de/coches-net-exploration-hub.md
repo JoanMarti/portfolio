@@ -19,7 +19,7 @@ order: 5
 tldr:
   - Auf Coches.net suchten Käufer, schauten ein Inserat an und gingen wieder. Ein Autokauf dauert Wochen mit vielen Vergleichen, aber die Plattform liess bei jedem Besuch bei null beginnen.
   - Ich gestaltete einen Entdeckungsbereich in der Hauptnavigation, der gespeicherte Suchen, Favoriten, Vergleiche und persönliche Empfehlungen an einem Ort bündelt, und validierte ihn mit Guerrilla-Tests und einem schrittweisen A/B-Test.
-  - Die Zahl der Unique Users stieg um 210%, die durchschnittliche Sitzungsdauer von 50 auf 90 Sekunden und die Leads für Händler um 50%.
+  - Die Zahl der Unique Users stieg um 210%, die durchschnittliche Sitzungsdauer von 50 auf 90 Sekunden und die Leads für Händler um 25%.
 metrics:
   - value: "+210%"
     label: Unique Users
@@ -27,7 +27,7 @@ metrics:
   - value: "50 s → 90 s"
     label: durchschnittliche Sitzungsdauer (+80%)
     method: A/B-Test, Adobe Analytics
-  - value: "+50%"
+  - value: "+25%"
     label: generierte Leads
     method: Lead-Ereignisse an Händler, A/B-Test
   - value: "+35%"
@@ -104,7 +104,7 @@ Statt dass Käufer bei jedem Besuch neu suchen, macht die Plattform dort weiter,
 
 - **+210%** Unique Users
 - Durchschnittliche Sitzungsdauer von **50 Sekunden auf 1 Minute 30** (+80%)
-- **+50%** Leads für Händler
+- **+25%** Leads für Händler
 - **+35%** Nutzung der Favoriten, mit mehr wiederkehrenden Besuchen und mehr Interaktion mit Inhalten
 
 ## Warum es funktionierte
