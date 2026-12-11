@@ -11,8 +11,9 @@ duration: "2 años"
 tools: [Sketch, Abstract, React, SUI Components]
 cover: layers
 shot:
-  src: /projects/adevinta-sui/sui-button-props.webp
-  alt: "El botón de SUI renderizado desde el paquete público en cuatro diseños y seis roles de color."
+  src: /projects/adevinta-sui/sui-four-brands.webp
+  alt: "Cuatro pantallas de marketplace hechas con los mismos componentes: Coches.net, Fotocasa, Milanuncios y Habitaclia, cada una con sus colores."
+  note: "Recreadas para mostrar el principio de los temas. Fotocasa y Milanuncios usan los colores de sus temas públicos de SUI, Coches.net los de la home que diseñé y Habitaclia una aproximación a su naranja de marca."
 fold: [3, 4, 5, 7, 8]
 featured: true
 order: 2.8

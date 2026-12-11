@@ -156,7 +156,6 @@ const hasCv = existsSync(`public/${site.cv}`);
           <a class="btn btn--primary" href={`mailto:${site.email}`}>{t.footer.email} {site.email}</a>
           {site.calendar && <a class="btn" href={site.calendar} rel="noopener" target="_blank" data-track="calendar">{t.footer.call}</a>}
           {hasCv && <a class="btn" href={url(`/${site.cv}`)} download>{t.footer.cv}</a>}
-          <a class="btn" href={site.social[0].href} rel="me noopener">LinkedIn</a>
         </div>
         <ul class="footer-links" aria-label={t.footer.elsewhere}>
           {site.social.filter((s) => s.href).map((s) => (
@@ -211,7 +210,9 @@ const hasCv = existsSync(`public/${site.cv}`);
         function room() {
           var h = box.hidden ? 0 : box.offsetHeight + 32;
           document.documentElement.style.scrollPaddingBottom = h ? h + 'px' : '';
-          document.body.style.paddingBottom = h ? h + 'px' : '';
+          // Room goes inside the footer, so the extra space keeps the footer colour.
+          var f = document.querySelector('.site-footer');
+          if (f) f.style.paddingBottom = h ? (h + 40) + 'px' : '';
         }
         new MutationObserver(room).observe(box, { attributes: true, attributeFilter: ['hidden'] });
         window.addEventListener('resize', room);
@@ -326,4 +327,5 @@ const hasCv = existsSync(`public/${site.cv}`);
   .footer-actions { display: flex; flex-wrap: wrap; gap: 12px; }
   .footer-links { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 28px; }
   .footer-meta { font-size: var(--step--1); }
+  .footer-links a { display: inline-block; padding-block: 4px; }
 </style>

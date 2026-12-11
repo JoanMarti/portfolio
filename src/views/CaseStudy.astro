@@ -48,7 +48,7 @@ const jsonLd = caseJsonLd({ d, lang, pageUrl, image: new URL(ogImage ?? '/og-hom
 ---
 
 <Base lang={lang} path={`/work/${project.slug}/`} title={d.title} seoTitle={seoTitle} description={d.summary} current="work" alternates={[...langs]} image={ogImage} imageAlt={`${d.title}: ${d.headline}`} ogType="article" jsonLd={jsonLd}>
-  <article lang={project.lang}>
+  <article lang={project.lang} style={`--accent: ${accentFor(project.slug)}; --on-accent: #0c1117`}>
     <header class="cs-head wrap">
       <a class="back muted" href={href(lang, '/') + '#work'}>{t.allWork}</a>
       <h1>{d.headline}</h1>
@@ -73,6 +73,7 @@ const jsonLd = caseJsonLd({ d, lang, pageUrl, image: new URL(ogImage ?? '/og-hom
           <figure class="shot">
             <p class="shot-l">{t.finalShot}</p>
             <a href={url(d.shot.src)}><img src={url(d.shot.src)} alt={d.shot.alt} decoding="async" /></a>
+            {d.shot.note && <figcaption class="shot-note">{d.shot.note}</figcaption>}
           </figure>
         )}
       </div>
@@ -130,9 +131,13 @@ const jsonLd = caseJsonLd({ d, lang, pageUrl, image: new URL(ogImage ?? '/og-hom
     )}
 
     <nav class="next wrap" aria-label={t.next}>
-      <a href={href(lang, `/work/${next.slug}/`)}>
-        <span class="muted">{t.next}</span>
-        <span class="next-title">{next.data.headline}</span>
+      <a href={href(lang, `/work/${next.slug}/`)} style={`--next: ${accentFor(next.slug)}`}>
+        <span class="next-text">
+          <span class="muted">{t.next}</span>
+          <span class="next-client">{next.data.title}</span>
+          <span class="next-title">{next.data.headline}</span>
+        </span>
+        <span class="next-art cs-art" style={`--accent: ${accentFor(next.slug)}`} aria-hidden="true"><Cover data={next.data} lang={lang} /></span>
       </a>
     </nav>
   </article>
@@ -161,6 +166,7 @@ const jsonLd = caseJsonLd({ d, lang, pageUrl, image: new URL(ogImage ?? '/og-hom
   .shot { margin: 0; background: #eceef1; border-radius: var(--radius-lg); padding: clamp(14px, 2vw, 22px); }
   .shot-l { margin: 0 0 12px; font-size: 13px; font-weight: 650; color: #18212b; }
   .shot a { display: block; }
+  .shot-note { margin: 12px 0 0; font-size: 12.5px; line-height: 1.45; color: #4a5560; }
   .shot img { display: block; width: 100%; max-height: 560px; object-fit: contain; border-radius: 6px; }
   .facts { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 18px 28px; padding-top: 24px; border-top: 1px solid var(--line); font-size: var(--step--1); }
   .facts dt { color: var(--muted); }
@@ -190,8 +196,8 @@ const jsonLd = caseJsonLd({ d, lang, pageUrl, image: new URL(ogImage ?? '/og-hom
   .toc h2 { font-size: var(--step-2); padding-bottom: 16px; border-bottom: 1px solid var(--line); }
   .toc ol { margin: 20px 0 0; padding: 0; list-style: none; counter-reset: toc; columns: 2 280px; column-gap: 48px; }
   .toc li { counter-increment: toc; break-inside: avoid; display: flex; gap: 12px; padding: 7px 0; font-size: var(--step--1); }
-  .toc li::before { content: counter(toc, decimal-leading-zero); color: var(--muted); font-variant-numeric: tabular-nums; }
-  .toc a { text-decoration: none; font-weight: 550; }
+  .toc li::before { content: counter(toc, decimal-leading-zero); color: var(--accent); font-variant-numeric: tabular-nums; }
+  .toc a { text-decoration: none; font-weight: 550; display: inline-block; min-height: 24px; }
   .toc a:hover { text-decoration: underline; }
   .body { margin-top: clamp(32px, 5vw, 48px); }
 
@@ -199,7 +205,13 @@ const jsonLd = caseJsonLd({ d, lang, pageUrl, image: new URL(ogImage ?? '/og-hom
   .related a { font-weight: 600; font-size: var(--step-1); }
 
   .next { margin-top: clamp(64px, 9vw, 120px); }
-  .next a { display: grid; gap: 8px; padding-top: 24px; border-top: 1px solid var(--line); text-decoration: none; }
+  .next a { display: grid; grid-template-columns: 1fr minmax(0, 420px); gap: 32px; align-items: center; padding-top: 24px; border-top: 1px solid var(--line); text-decoration: none; }
+  .next-text { display: grid; gap: 8px; align-content: center; }
+  .next-client { color: var(--next); font-weight: 600; font-size: var(--step--1); }
+  .next-art { display: block; padding: 0; pointer-events: none; }
+  .next-art :global(.cover) { transition: transform .3s ease; }
+  .next a:hover .next-art :global(.cover) { transform: scale(1.02); }
+  @media (max-width: 720px) { .next a { grid-template-columns: 1fr; } }
   .next-title { font-size: var(--step-3); font-weight: 700; letter-spacing: -0.025em; line-height: 1.1; max-width: 24ch; }
-  .next a:hover .next-title { color: var(--accent); }
+  .next a:hover .next-title { color: var(--next); }
 </style>

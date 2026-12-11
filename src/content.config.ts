@@ -21,7 +21,7 @@ const projects = defineCollection({
     // A real image cover overrides the diagram. Path inside /public, e.g. /projects/smartstamp/cover.webp
     coverImage: z.object({ src: z.string(), alt: z.string() }).optional(),
     // A screen of the finished product, shown next to the summary at the top of the case.
-    shot: z.object({ src: z.string(), alt: z.string() }).optional(),
+    shot: z.object({ src: z.string(), alt: z.string(), note: z.string().optional() }).optional(),
     // H2 sections (1-based) that start collapsed: the process, kept one tap away.
     fold: z.array(z.number()).default([]),
     featured: z.boolean().default(false),

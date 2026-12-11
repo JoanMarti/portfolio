@@ -258,7 +258,7 @@ const quote = recommendations[0];
 
   .statement { padding-block: clamp(72px, 14vh, 160px) clamp(56px, 10vh, 120px); }
   .lit { margin: 0; font-size: clamp(28px, 3.6vw, 50px); line-height: 1.18; letter-spacing: -.02em; font-weight: 560; max-width: 26ch; }
-  .lit.dim .w { color: rgb(242 243 239 / .18); transition: color .25s linear; }
+  .lit.dim .w { color: rgb(242 243 239 / .4); transition: color .25s linear; }
   .lit.dim .w.on { color: var(--ink); }
 
   .clients { border-block: 1px solid var(--line); overflow: hidden; padding-block: 30px; mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
@@ -297,8 +297,8 @@ const quote = recommendations[0];
   .case h3 a:focus-visible { outline: none; }
   .case:has(h3 a:focus-visible) { box-shadow: inset 0 0 0 2px var(--accent); }
   .summary { margin-top: 16px; color: var(--muted); }
-  .mini-metrics { display: flex; flex-wrap: wrap; gap: 16px 32px; margin: 28px 0 0; padding-top: 20px; border-top: 1px solid rgb(242 243 239 / .12); }
-  .mini-metrics div { display: flex; flex-direction: column-reverse; justify-content: flex-end; max-width: 16ch; }
+  .mini-metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 24px; max-width: 440px; margin: 28px 0 0; padding-top: 20px; border-top: 1px solid rgb(242 243 239 / .12); }
+  .mini-metrics div { display: flex; flex-direction: column-reverse; justify-content: flex-end; min-width: 0; }
   .mini-metrics dd { margin: 0; font-size: var(--step-2); font-weight: 620; letter-spacing: -0.02em; font-variant-numeric: lining-nums tabular-nums; }
   .mini-metrics dt { font-size: var(--step--1); color: var(--muted); }
   .read { position: relative; z-index: 2; display: inline-block; margin-top: 28px; font-weight: 600; color: var(--accent); }

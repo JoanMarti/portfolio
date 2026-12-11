@@ -309,10 +309,12 @@ body { overflow-wrap: break-word; }
 .prose .flow-steps strong { color: var(--ink); }
 
 /* Cookie consent banner */
-.consent { position: fixed; z-index: 50; left: 16px; right: 16px; bottom: 16px; margin: 0 auto; max-width: 560px; background: var(--paper); color: var(--ink); border: 1px solid var(--line); border-radius: var(--radius-lg); box-shadow: 0 12px 40px rgb(0 0 0 / .18); padding: 18px 20px; display: grid; gap: 14px; }
+.consent { position: fixed; z-index: 50; right: 16px; bottom: 16px; width: min(380px, calc(100vw - 32px)); background: var(--paper-2); color: var(--ink); border: 1px solid var(--line); border-radius: var(--radius-lg); box-shadow: 0 12px 40px rgb(0 0 0 / .35); padding: 12px 14px; display: grid; gap: 10px; }
 .consent[hidden] { display: none; }
-.consent p { margin: 0; font-size: var(--step--1); line-height: 1.5; }
-.consent-actions { display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; }
+.consent p { margin: 0; font-size: 13px; line-height: 1.45; color: var(--muted); }
+.consent-actions { display: flex; gap: 8px; justify-content: flex-end; }
+.consent-actions .btn { min-height: 36px; padding: 6px 14px; font-size: 14px; }
+@media (max-width: 560px) { .consent { left: 8px; right: 8px; bottom: 8px; width: auto; grid-template-columns: 1fr auto; align-items: center; } .consent p { font-size: 12px; } .consent-actions .btn { padding: 6px 12px; } }
 .linklike { background: none; border: 0; padding: 0; font: inherit; color: inherit; text-decoration: underline; cursor: pointer; }
 
 /* Anchor targets for the case study index */
