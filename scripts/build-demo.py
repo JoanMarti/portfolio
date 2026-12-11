@@ -17,7 +17,7 @@ for f in sorted(dist.glob('_astro/*.css')):
     css.append(f.read_text())
 for p in sorted(dist.rglob('index.html')):
     r = route_of(p)
-    if r is None: continue
+    if r is None or r.startswith('/prototypes/'): continue
     html = p.read_text()
     for s in re.findall(r'<style[^>]*>(.*?)</style>', html, re.S):
         if s not in css: css.append(s)
