@@ -284,6 +284,7 @@ const hasCv = existsSync(`public/${site.cv}`);
           var f = section.querySelector('.locked-form'); if (f) f.hidden = true;
           var a = section.querySelector('.locked-ask'); if (a) a.hidden = true;
           try { sessionStorage.setItem('lock:' + section.dataset.locked, pass); } catch (e) {}
+          document.dispatchEvent(new CustomEvent('locked:open', { detail: section.dataset.locked }));
         }
         document.addEventListener('submit', async function (e) {
           var form = e.target.closest && e.target.closest('.locked-form');

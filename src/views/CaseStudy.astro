@@ -59,6 +59,12 @@ const jsonLd = caseJsonLd({ d, lang, pageUrl, image: new URL(ogImage ?? '/og-pri
       <Cover data={d} lang={lang} />
     </div>
 
+    {locked?.full ? (
+      <div class="lock-full">
+        <Locked id={`${project.slug}-case`} payload={locked} askHref={`mailto:${site.email}?subject=${encodeURIComponent(d.title)}`} email={site.email} />
+      </div>
+    ) : (
+      <>
     <section class="overview wrap" aria-label={t.overview}>
       <div class={`ov-main${d.shot ? ' has-shot' : ''}`}>
         <div class="tldr">
@@ -120,9 +126,11 @@ const jsonLd = caseJsonLd({ d, lang, pageUrl, image: new URL(ogImage ?? '/og-pri
     <div class="body wrap">
       <div class="prose">
         <Content />
-        {locked && <Locked id={`${project.slug}-private`} payload={locked} askHref={`mailto:${site.email}?subject=${encodeURIComponent(locked.teaser.title)}`} email={site.email} />}
+        {locked && !locked.full && <Locked id={`${project.slug}-private`} payload={locked} askHref={`mailto:${site.email}?subject=${encodeURIComponent(locked.teaser.title)}`} email={site.email} />}
       </div>
     </div>
+      </>
+    )}
 
     {related.length > 0 && (
       <aside class="related wrap" aria-label={t.related}>
@@ -146,6 +154,7 @@ const jsonLd = caseJsonLd({ d, lang, pageUrl, image: new URL(ogImage ?? '/og-pri
     {toc.length >= 6 && <a class="to-index" href="#toc-h" hidden>{t.toIndex}</a>}
   </article>
   <script>
+    const init = () => {
     // Expand or collapse every folded section at once.
     const folds = [...document.querySelectorAll<HTMLDetailsElement>('.prose details.fold')];
     const all = document.querySelector<HTMLButtonElement>('.fold-all');
@@ -175,8 +184,12 @@ const jsonLd = caseJsonLd({ d, lang, pageUrl, image: new URL(ogImage ?? '/og-pri
       const d = el?.closest('details');
       if (d && !d.open) { d.open = true; el.scrollIntoView(); }
     };
-    addEventListener('hashchange', openTarget);
     openTarget();
+    return openTarget;
+    };
+    addEventListener('hashchange', init());
+    // A fully locked case renders its body only after the password, so wire it up again then.
+    document.addEventListener('locked:open', () => init());
   </script>
 </Base>
 
