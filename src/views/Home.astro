@@ -16,9 +16,12 @@ const t = ui[lang].home;
 
 const projects = await getProjects(lang);
 const productWork = projects.filter((p) => p.data.discipline.includes('product'));
-const order = ['smartstamp', 'adevinta-sui', 'crealogix-design-hub', 'julius-baer-onboarding', 'finora', 'coches-net-exploration-hub'];
+// The three cases that best show principal-level work open the page; the rest follow below.
+const top = ['adevinta-sui', 'crealogix-design-hub', 'julius-baer-onboarding'];
+const order = ['smartstamp', 'coches-net-exploration-hub', 'finora'];
 const rank = (slug: string) => (order.indexOf(slug) + 1 || 99);
-const featured = productWork.filter((p) => p.data.featured).sort((a, b) => rank(a.slug) - rank(b.slug));
+const lead = top.map((slug) => productWork.find((p) => p.slug === slug)).filter((p) => p !== undefined);
+const featured = productWork.filter((p) => p.data.featured && !top.includes(p.slug)).sort((a, b) => rank(a.slug) - rank(b.slug));
 const more = productWork.filter((p) => !p.data.featured);
 const visualCases = projects.filter((p) => p.data.discipline.includes('visual'));
 const bySlug = Object.fromEntries(projects.map((p) => [p.slug, p]));
@@ -39,16 +42,41 @@ const quote = recommendations[0];
     <div class="light" aria-hidden="true"><i class="l1"></i><i class="l2"></i><i class="l3"></i></div>
     <div class="grain" aria-hidden="true"></div>
     <div class="wrap hero-text">
-      <p class="byline"><img src={url('/joan-marti-diez-square.webp')} alt={t.portrait} width="56" height="56" /><span><strong>{site.name}</strong><span class="muted">{site.location[lang]}</span></span></p>
-      <h1>{t.title} <span>{t.role}</span></h1>
-      <p class="hero-sub">{t.sub}</p>
-      <div class="hero-actions">
-        <a class="btn btn--primary" href="#work">{t.seeWork}</a>
-        {site.calendar && <a class="btn" href={site.calendar} rel="noopener" target="_blank" data-track="calendar">{t.bookCall}</a>}
+      <div class="hero-top">
+        <div>
+          <p class="byline"><img src={url('/joan-marti-diez-square.webp')} alt={t.portrait} width="56" height="56" /><span><strong>{site.name}</strong><span class="muted">{site.location[lang]}</span></span></p>
+          <h1>{t.title} <span>{t.role}</span></h1>
+        </div>
+        <div class="hero-side">
+          <p class="hero-sub">{t.sub}</p>
+          {site.availability.open && (
+            <p class="availability"><span class="dot" aria-hidden="true"></span>{site.availability.text[lang]}</p>
+          )}
+          <div class="hero-actions">
+            {site.calendar && <a class="btn btn--primary" href={site.calendar} rel="noopener" target="_blank" data-track="calendar">{t.bookCall}</a>}
+            <a class="btn" href="#work">{t.seeWork}</a>
+          </div>
+        </div>
       </div>
-      {site.availability.open && (
-        <p class="availability"><span class="dot" aria-hidden="true"></span>{site.availability.text[lang]}</p>
-      )}
+      <ul class="deck" aria-label={t.leadLabel}>
+        {lead.map((p) => (
+          <li>
+            <a class="tilt" href={work(p.slug)} style={`--accent: ${accentFor(p.slug)}`}>
+              <span class="glare" aria-hidden="true"></span>
+              <span class="tilt-art" aria-hidden="true"><Cover data={p.data} size="small" lang={lang} /></span>
+              <span class="tilt-text">
+                <span class="tilt-meta">{p.data.client.replace(/\s*\(.*\)$/, '')}{filled(p.data.year) && <>, {p.data.year}</>}</span>
+                <span class="tilt-title">{p.data.headline}</span>
+                {p.data.metrics.length > 0 && (
+                  <span class="tilt-metrics">
+                    {p.data.metrics.slice(0, 2).map((m) => <span><b>{m.value}</b><span>{m.label}</span></span>)}
+                  </span>
+                )}
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
     </div>
   </section>
 
@@ -64,7 +92,7 @@ const quote = recommendations[0];
 
   <section id="work" class="work wrap">
     <div class="section-head work-head">
-      <h2>{t.selected}</h2>
+      <h2>{t.moreCases}</h2>
       <div class="tabs" role="tablist" aria-label={t.tabs.label}>
         <button type="button" role="tab" id="tab-product" aria-controls="panel-product" aria-selected="true">
           {t.tabs.product} <span class="count">{productWork.length}</span>
@@ -202,6 +230,17 @@ const quote = recommendations[0];
       st.classList.add('dim');
       addEventListener('scroll', lit, { passive: true }); lit();
     }
+    // The three lead cases tilt toward the pointer, with a glare that follows it.
+    if (matchMedia('(pointer: fine) and (prefers-reduced-motion: no-preference)').matches) {
+      document.querySelectorAll<HTMLElement>('.tilt').forEach((c) => {
+        c.addEventListener('pointermove', (e) => {
+          const r = c.getBoundingClientRect(), px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+          c.style.setProperty('--ry', `${(px - 0.5) * 12}deg`); c.style.setProperty('--rx', `${(0.5 - py) * 10}deg`); c.style.setProperty('--ty', '-6px');
+          c.style.setProperty('--gx', `${px * 100}%`); c.style.setProperty('--gy', `${py * 100}%`);
+        });
+        c.addEventListener('pointerleave', () => { c.style.setProperty('--rx', '0deg'); c.style.setProperty('--ry', '0deg'); c.style.setProperty('--ty', '0px'); });
+      });
+    }
     // The light layers lean gently toward the pointer.
     const hero = document.querySelector<HTMLElement>('.hero');
     const ls = [...document.querySelectorAll<HTMLElement>('.light i')];
@@ -225,7 +264,7 @@ const quote = recommendations[0];
     .proof li + li:nth-child(3) { padding-left: 0; border-left: 0; }
     .proof li:nth-child(n+3) { border-top: 1px solid var(--line); }
   }
-  .hero { position: relative; min-height: min(100svh, 980px); display: grid; align-items: end; overflow: hidden; isolation: isolate; margin-top: -128px; }
+  .hero { position: relative; overflow: hidden; isolation: isolate; margin-top: -128px; }
   .light { position: absolute; inset: 0; z-index: -1; }
   .light i { position: absolute; left: -20%; width: 140%; border-radius: 50%; filter: blur(46px); mix-blend-mode: screen; will-change: transform; }
   .l1 { top: 14%; height: 120px; background: radial-gradient(closest-side, rgb(47 87 255 / .95), rgb(47 87 255 / 0)); animation: drift1 22s ease-in-out infinite alternate; }
@@ -236,13 +275,42 @@ const quote = recommendations[0];
   @keyframes drift1 { from { transform: translateX(-6%) scaleY(1); } to { transform: translateX(8%) scaleY(1.3); } }
   @keyframes drift2 { from { transform: translateX(7%); } to { transform: translateX(-9%); } }
   @keyframes drift3 { from { transform: translateX(-4%) scaleY(1.2); } to { transform: translateX(6%) scaleY(.85); } }
-  .hero-text { padding-top: clamp(140px, 30vh, 320px); padding-bottom: clamp(56px, 10vh, 112px); }
+  .hero-text { padding-top: clamp(128px, 15vh, 170px); padding-bottom: clamp(56px, 8vh, 96px); }
+  .hero-top { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 48px; align-items: end; }
+  .hero-side .hero-sub { margin-top: 0; }
+  .deck { list-style: none; margin: clamp(36px, 5vh, 56px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; perspective: 1200px; }
+  .tilt { position: relative; display: flex; flex-direction: column; height: 100%; border-radius: var(--radius-lg); background: var(--paper-2); border: 1px solid var(--line); color: var(--ink); text-decoration: none; transform-style: preserve-3d; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--ty, 0px)); transition: transform .25s ease-out, box-shadow .3s, border-color .3s; }
+  .tilt:hover, .tilt:focus-visible { border-color: color-mix(in srgb, var(--accent) 60%, var(--line)); box-shadow: 0 40px 80px -30px color-mix(in srgb, var(--accent) 60%, transparent); }
+  .glare { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: radial-gradient(400px circle at var(--gx, 50%) var(--gy, 0%), rgb(255 255 255 / .1), transparent 45%); opacity: 0; transition: opacity .3s; z-index: 2; }
+  .tilt:hover .glare { opacity: 1; }
+  .tilt-art { display: block; transform: translateZ(36px); border-radius: var(--radius-lg) var(--radius-lg) 0 0; overflow: hidden; }
+  .tilt-art :global(.cover) { border-radius: 0; margin: 0; aspect-ratio: 2 / 1; }
+  .tilt-art :global(.cover svg) { width: 100%; height: 100%; }
+  .hero .byline { margin-bottom: 18px; }
+  .hero-side .availability { margin-top: 14px; }
+  .hero-side .hero-actions { margin-top: 22px; }
+  .tilt-text { display: flex; flex-direction: column; flex: 1; padding: 18px 20px 22px; transform: translateZ(20px); }
+  .tilt-meta { font-size: var(--step--1); font-weight: 600; color: var(--accent); }
+  .tilt-title { font-size: clamp(19px, 1.7vw, 23px); line-height: 1.15; font-weight: 650; letter-spacing: -.02em; margin: 6px 0 16px; }
+  .tilt-metrics { margin-top: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding-top: 14px; border-top: 1px solid var(--line); }
+  .tilt-metrics b { display: block; font-size: var(--step-2); font-weight: 640; line-height: 1.05; color: var(--accent); font-variant-numeric: lining-nums tabular-nums; }
+  .tilt-metrics span span { display: block; margin-top: 4px; font-size: 12.5px; line-height: 1.35; color: var(--muted); }
+  @media (prefers-reduced-motion: no-preference) {
+    .deck li { animation: rise .8s cubic-bezier(.2, .7, .2, 1) both; }
+    .deck li:nth-child(2) { animation-delay: .12s; }
+    .deck li:nth-child(3) { animation-delay: .24s; }
+  }
+  @keyframes rise { from { opacity: 0; transform: translateY(36px); } }
+  @media (max-width: 900px) {
+    .hero-top { grid-template-columns: 1fr; gap: 24px; }
+    .deck { grid-template-columns: 1fr; }
+  }
   .byline { display: flex; align-items: center; gap: 14px; margin-bottom: 28px; font-size: var(--step--1); }
   .byline img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; flex: none; }
   .byline > span { display: grid; gap: 2px; }
-  .hero h1 { font-size: clamp(44px, 6vw, 92px); line-height: .98; letter-spacing: -.035em; max-width: 14ch; hyphens: manual; }
+  .hero h1 { font-size: clamp(38px, 4.3vw, 62px); line-height: .98; letter-spacing: -.035em; max-width: 14ch; hyphens: manual; }
   .hero h1 span { display: block; color: var(--muted); }
-  .hero-sub { font-size: var(--step-1); line-height: 1.45; margin-top: 28px; max-width: 44ch; color: #c5ccd3; }
+  .hero-sub { font-size: var(--step-1); line-height: 1.45; margin-top: 28px; max-width: 44ch; color: #c5ccd3; text-wrap: pretty; }
   .availability { display: flex; gap: 10px; align-items: baseline; margin-top: 20px; max-width: 52ch; font-size: var(--step--1); color: var(--muted); }
   .dot { flex: none; width: 9px; height: 9px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 10px var(--ok); transform: translateY(-1px); }
   .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }

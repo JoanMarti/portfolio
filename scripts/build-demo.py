@@ -128,6 +128,16 @@ function caseTools() {{
 }}
 function initView() {{
   caseTools();
+  if (!calm && matchMedia('(pointer: fine)').matches) {{
+    main.querySelectorAll('.tilt').forEach((c) => {{
+      c.addEventListener('pointermove', (e) => {{
+        const r = c.getBoundingClientRect(), px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+        c.style.setProperty('--ry', `${{(px - 0.5) * 12}}deg`); c.style.setProperty('--rx', `${{(0.5 - py) * 10}}deg`); c.style.setProperty('--ty', '-6px');
+        c.style.setProperty('--gx', `${{px * 100}}%`); c.style.setProperty('--gy', `${{py * 100}}%`);
+      }});
+      c.addEventListener('pointerleave', () => {{ c.style.setProperty('--rx', '0deg'); c.style.setProperty('--ry', '0deg'); c.style.setProperty('--ty', '0px'); }});
+    }});
+  }}
   const st = main.querySelector('.lit');
   if (st && !calm) {{ st.classList.add('dim'); lit(); }}
   const hero = main.querySelector('.hero');
