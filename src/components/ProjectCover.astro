@@ -4,7 +4,7 @@
 // A case study can use a real image instead: see coverImage in src/content.config.ts.
 import type { Lang } from '../lib/i18n';
 interface Props {
-  kind: 'layers' | 'tenants' | 'branching' | 'loop' | 'hmi' | 'mood' | 'signals' | 'ia' | 'wealth';
+  kind: 'layers' | 'tenants' | 'branching' | 'loop' | 'hmi' | 'mood' | 'signals' | 'ia' | 'wealth' | 'terminal';
   label: string;
   size?: 'large' | 'small';
   lang?: Lang;
@@ -23,6 +23,7 @@ const T = {
     readiness: 'readiness', today: 'Today: 60 min endurance, zone 2',
     iaBefore: 'Before: six branches', iaAfter: 'After: four tabs', iaLevels: '5 levels → 1 tap',
     wSources: ['Current account', 'Savings', 'Portfolio', 'Pillar 3a', 'Pension fund', 'Property'], wNet: 'Net worth', wHealth: 'health', wRead: 'Read-only, one view',
+    tAsks: 'Asks', tBids: 'Bids', tTicket: 'Buy 0.15 BTC', tChecks: ['Price near the market', 'Enough balance', 'Normal size'], tWarn: 'Far from the market', tAck: 'Confirm to place',
   },
   de: {
     templates: 'Vorlagen', components: 'Komponenten', tokens: 'Tokens',
@@ -34,6 +35,7 @@ const T = {
     readiness: 'Bereitschaft', today: 'Heute: 60 Min. Ausdauer, Zone 2',
     iaBefore: 'Vorher: sechs Äste', iaAfter: 'Nachher: vier Tabs', iaLevels: '5 Ebenen → 1 Tipp',
     wSources: ['Privatkonto', 'Sparkonto', 'Depot', 'Säule 3a', 'Pensionskasse', 'Immobilie'], wNet: 'Nettovermögen', wHealth: 'Gesundheit', wRead: 'Nur lesen, eine Ansicht',
+    tAsks: 'Verkauf', tBids: 'Kauf', tTicket: '0,15 BTC kaufen', tChecks: ['Preis nahe am Markt', 'Genug Guthaben', 'Normale Grösse'], tWarn: 'Weit vom Markt', tAck: 'Zum Platzieren bestätigen',
   },
   es: {
     templates: 'Plantillas', components: 'Componentes', tokens: 'Tokens',
@@ -45,6 +47,7 @@ const T = {
     readiness: 'preparación', today: 'Hoy: 60 min de fondo, zona 2',
     iaBefore: 'Antes: seis ramas', iaAfter: 'Después: cuatro pestañas', iaLevels: '5 niveles → 1 toque',
     wSources: ['Cuenta corriente', 'Ahorro', 'Cartera', 'Pilar 3a', 'Fondo de pensiones', 'Inmueble'], wNet: 'Patrimonio neto', wHealth: 'salud', wRead: 'Solo lectura, una vista',
+    tAsks: 'Ventas', tBids: 'Compras', tTicket: 'Comprar 0,15 BTC', tChecks: ['Precio cerca del mercado', 'Saldo suficiente', 'Tamaño normal'], tWarn: 'Lejos del mercado', tAck: 'Confirmar para enviar',
   },
 }[lang];
 
@@ -311,6 +314,42 @@ const bars = [18, 34, 52, 40, 70, 88, 64, 96, 78, 58, 84, 110, 92, 66, 48, 74, 1
           stroke-dasharray={`${2 * Math.PI * 20 * 0.91} ${2 * Math.PI * 20}`} transform="rotate(-90 722 128)" />
         <text x="722" y="134" text-anchor="middle" class="c-label c-small">91</text>
         <text x="448" y="386" class="c-label c-small c-faded-text">{T.wRead}</text>
+      </g>
+    )}
+
+    {kind === 'terminal' && (
+      <g>
+        <text x="40" y="52" class="c-label c-small c-faded-text">{T.tAsks}</text>
+        {[150, 110, 170, 90, 130, 60].map((w, i) => (
+          <g>
+            <rect x={340 - w} y={64 + i * 26} width={w} height="18" rx="3" class="c-tint-1" />
+            <rect x="40" y={64 + i * 26} width="300" height="18" rx="3" class="c-line c-faded" fill="none" />
+          </g>
+        ))}
+        <rect x="40" y="226" width="300" height="34" rx="6" class="c-plane" />
+        <path d="M 52 243 L 66 234 L 80 240 L 94 230" class="c-line c-accent-stroke c-thick" />
+        <text x="110" y="249" class="c-label c-small">60’122.6</text>
+        {[70, 140, 100, 180, 120, 160].map((w, i) => (
+          <g>
+            <rect x={340 - w} y={272 + i * 26} width={w} height="18" rx="3" class="c-tint-0" />
+            <rect x="40" y={272 + i * 26} width="300" height="18" rx="3" class="c-line c-faded" fill="none" />
+          </g>
+        ))}
+        <text x="40" y="450" class="c-label c-small c-faded-text">{T.tBids}</text>
+        <path d="M 340 289 C 380 289, 380 250, 430 250" class="c-line c-accent-stroke" />
+        <circle cx="340" cy="289" r="5" class="c-accent-fill" />
+        <rect x="430" y="70" width="330" height="360" rx="16" class="c-plane" />
+        <text x="456" y="112" class="c-label">{T.tTicket}</text>
+        <rect x="456" y="130" width="278" height="40" rx="8" class="c-line c-faded" fill="none" />
+        <rect x="456" y="182" width="278" height="40" rx="8" class="c-line c-faded" fill="none" />
+        {T.tChecks.map((c, i) => (
+          <g>
+            <path d={`M 460 ${252 + i * 34} l 6 6 l 12 -12`} class="c-line c-accent-stroke c-thick" fill="none" />
+            <text x="488" y={258 + i * 34} class="c-label c-small">{c}</text>
+          </g>
+        ))}
+        <rect x="456" y="362" width="278" height="44" rx="10" class="c-accent-fill" />
+        <text x="595" y="390" text-anchor="middle" class="c-label c-small c-on-accent">{T.tAck}</text>
       </g>
     )}
 

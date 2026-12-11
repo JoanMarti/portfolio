@@ -18,7 +18,7 @@ const projects = await getProjects(lang);
 const productWork = projects.filter((p) => p.data.discipline.includes('product'));
 // The three cases that best show principal-level work open the page; the rest follow below.
 const top = ['adevinta-sui', 'crealogix-design-hub', 'julius-baer-onboarding'];
-const order = ['smartstamp', 'coches-net-exploration-hub', 'finora'];
+const order = ['smartstamp', 'coches-net-exploration-hub', 'strata-trading-terminal', 'finora'];
 const rank = (slug: string) => (order.indexOf(slug) + 1 || 99);
 const lead = top.map((slug) => productWork.find((p) => p.slug === slug)).filter((p) => p !== undefined);
 const featured = productWork.filter((p) => p.data.featured && !top.includes(p.slug)).sort((a, b) => rank(a.slug) - rank(b.slug));

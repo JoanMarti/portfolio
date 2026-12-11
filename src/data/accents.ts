@@ -9,5 +9,6 @@ export const accents: Record<string, string> = {
   athleteos: '#2fd6a1',
   'audi-a6-hmi': '#c9d1d9',
   instamusic: '#ff6fb1',
+  'strata-trading-terminal': '#f4e46c',
 };
 export const accentFor = (slug: string) => accents[slug] ?? '#5b7cff';

@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Strata Terminal prototype</title>
+<style>
+@font-face { font-family: 'Schibsted'; src: url('schibsted.woff2') format('woff2'); font-weight: 400 900; font-display: swap; }
+:root {
+  color-scheme: dark;
+  --bg: #0b0f14; --panel: #11171e; --panel-2: #161e27; --line: #222c37; --ink: #eef1f4; --soft: #b9c3cd; --muted: #8995a1;
+  --focus: #f4e46c; --warn: #f4c25b; --stop: #ff7a6b;
+  /* Direction colours. Standard set by default; a colour-blind safe set can replace it. Direction is never colour alone. */
+  --up: #3fcf8e; --down: #ff6b6b; --up-bg: rgb(63 207 142 / .14); --down-bg: rgb(255 107 107 / .14);
+  --row: 22px; --pad: 10px; --fs: 12.5px;
+}
+:root[data-palette="safe"] { --up: #4da3ff; --down: #ff9f40; --up-bg: rgb(77 163 255 / .16); --down-bg: rgb(255 159 64 / .16); }
+:root[data-density="comfortable"] { --row: 28px; --pad: 14px; --fs: 14px; }
+* { box-sizing: border-box; min-width: 0; }
+html, body { height: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 var(--fs)/1.35 'Schibsted', system-ui, sans-serif; }
+[hidden] { display: none !important; }
+.lvl, td, .input input, .last, .px, #chg, #hi, #lo, .sum .num { font-variant-numeric: tabular-nums lining-nums; }
+button, input, select { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.num { font-variant-numeric: tabular-nums lining-nums; }
+.up { color: var(--up); } .down { color: var(--down); } .muted { color: var(--muted); }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.app { display: grid; grid-template-rows: auto auto minmax(0, 1fr); height: 100vh; min-height: 640px; }
+.stage { display: flex; flex-direction: column; min-height: 0; }
+.stage > .ws { flex: 1; }
+.sample { background: #1c1606; color: #f4e2a6; font-size: 12px; padding: 6px 14px; display: flex; gap: 12px; justify-content: space-between; flex-wrap: wrap; border-bottom: 1px solid #3a2f0e; }
+.sample a { color: inherit; }
+
+/* Ribbon */
+.ribbon { display: flex; align-items: center; gap: 22px; padding: 10px 14px; min-height: 60px; border-bottom: 1px solid var(--line); background: var(--panel); overflow-x: auto; }
+.brand { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 15px; letter-spacing: -.01em; white-space: nowrap; }
+.brand i { width: 14px; height: 14px; border-radius: 3px; background: linear-gradient(135deg, #f4e46c, #6fd3ff); }
+.pair { display: flex; align-items: baseline; gap: 10px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel-2); white-space: nowrap; }
+.pair b { font-size: 15px; }
+.stat { display: grid; gap: 1px; white-space: nowrap; }
+.stat span { font-size: 11px; color: var(--muted); }
+.stat strong { font-weight: 600; }
+.last { font-size: 18px; font-weight: 700; display: flex; align-items: center; gap: 6px; }
+.ribbon .spacer { flex: 1; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.seg button { background: none; border: 0; padding: 6px 10px; min-height: 30px; cursor: pointer; color: var(--muted); white-space: nowrap; }
+.seg button[aria-pressed="true"] { background: var(--panel-2); color: var(--ink); font-weight: 600; }
+.ctl { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+.ctl > span { font-size: 11px; color: var(--muted); }
+
+/* Workspace */
+.ws { display: grid; grid-template-columns: minmax(0, 1fr) 300px 320px; grid-template-rows: minmax(0, 1fr) 240px; gap: 1px; background: var(--line); min-height: 0; }
+.panel { background: var(--panel); display: flex; flex-direction: column; min-height: 0; }
+.ph { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px var(--pad); border-bottom: 1px solid var(--line); min-height: 38px; }
+.ph h2 { font-size: 13px; font-weight: 600; margin: 0; }
+.chart { grid-column: 1; grid-row: 1; }
+.book { grid-column: 2; grid-row: 1 / 3; }
+.ticket { grid-column: 3; grid-row: 1 / 3; }
+.bottom { grid-column: 1; grid-row: 2; }
+
+/* Chart */
+.chart-body { position: relative; flex: 1; min-height: 0; }
+canvas { display: block; width: 100%; height: 100%; }
+.tf { display: flex; gap: 2px; }
+.tf button { background: none; border: 0; color: var(--muted); padding: 4px 8px; border-radius: 6px; cursor: pointer; }
+.tf button[aria-pressed="true"] { color: var(--ink); background: var(--panel-2); }
+
+/* Order book */
+.cols { display: grid; grid-template-columns: 1fr 1fr 1fr; padding: 6px var(--pad); color: var(--muted); font-size: 11px; border-bottom: 1px solid var(--line); }
+.cols span:not(:first-child), .lvl span:not(:first-child) { text-align: right; }
+.side { flex: 1; overflow: hidden; display: flex; flex-direction: column; }
+.asks { justify-content: flex-end; }
+.lvl { position: relative; display: grid; grid-template-columns: 1fr 1fr 1fr; align-items: center; height: var(--row); padding: 0 var(--pad); cursor: pointer; border: 0; background: none; width: 100%; text-align: left; }
+.lvl:hover { background: var(--panel-2); }
+.lvl i { position: absolute; top: 2px; bottom: 2px; right: 0; z-index: 0; }
+.asks .lvl i { background: var(--down-bg); }
+.bids .lvl i { background: var(--up-bg); }
+.lvl span { position: relative; z-index: 1; }
+.lvl.mine::before { content: ''; position: absolute; left: 3px; top: 50%; width: 5px; height: 5px; border-radius: 50%; background: var(--focus); transform: translateY(-50%); }
+.spread { display: flex; justify-content: space-between; align-items: center; padding: 8px var(--pad); border-block: 1px solid var(--line); background: var(--panel-2); }
+.spread .px { font-size: 16px; font-weight: 700; display: flex; gap: 6px; align-items: center; }
+.group select { background: var(--panel-2); border: 1px solid var(--line); border-radius: 6px; padding: 3px 6px; }
+
+/* Ticket */
+.ticket-body { padding: var(--pad); display: grid; gap: 12px; overflow: auto; }
+.sides { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.sides button { border: 1px solid var(--line); background: var(--panel-2); border-radius: 8px; padding: 10px; min-height: 40px; font-weight: 700; cursor: pointer; display: flex; justify-content: center; gap: 6px; align-items: center; }
+.sides button[aria-pressed="true"][data-side="buy"] { background: var(--up); border-color: var(--up); color: #06110b; }
+.sides button[aria-pressed="true"][data-side="sell"] { background: var(--down); border-color: var(--down); color: #170706; }
+.types { display: flex; gap: 4px; border-bottom: 1px solid var(--line); }
+.types button { background: none; border: 0; padding: 6px 8px 8px; cursor: pointer; color: var(--muted); border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.types button[aria-pressed="true"] { color: var(--ink); border-color: var(--ink); font-weight: 600; }
+.field { display: grid; gap: 4px; }
+.field label { font-size: 11.5px; color: var(--muted); display: flex; justify-content: space-between; }
+.input { display: flex; align-items: center; border: 1px solid var(--line); background: var(--bg); border-radius: 8px; padding: 0 10px; min-height: 40px; }
+.input:focus-within { border-color: var(--soft); }
+.input input { flex: 1; background: none; border: 0; outline: 0; padding: 9px 0; font-size: 15px; font-weight: 600; text-align: right; }
+.input span { color: var(--muted); margin-left: 8px; font-size: 12px; }
+.input.disabled { opacity: .55; }
+.pcts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+.pcts button { border: 1px solid var(--line); background: none; border-radius: 6px; padding: 5px 0; cursor: pointer; color: var(--soft); }
+.opts { display: flex; gap: 14px; flex-wrap: wrap; color: var(--soft); }
+.opts label { display: flex; gap: 6px; align-items: center; cursor: pointer; }
+.sum { border: 1px solid var(--line); border-radius: 8px; padding: 10px; display: grid; gap: 6px; background: var(--panel-2); }
+.sum div { display: flex; justify-content: space-between; gap: 8px; }
+.sentence { font-size: 13.5px; line-height: 1.45; color: var(--ink); }
+.checks { display: grid; gap: 8px; }
+.check { display: grid; grid-template-columns: 18px 1fr; gap: 8px; padding: 9px 10px; border-radius: 8px; border: 1px solid; font-size: 12.5px; line-height: 1.4; }
+.check.warn { border-color: rgb(244 194 91 / .5); background: rgb(244 194 91 / .08); }
+.check.stop { border-color: rgb(255 122 107 / .55); background: rgb(255 122 107 / .09); }
+.check.ok { border-color: var(--line); color: var(--soft); }
+.check b { display: block; color: var(--ink); }
+.check svg { margin-top: 1px; }
+.check button { margin-top: 6px; background: none; border: 1px solid currentColor; color: var(--ink); border-radius: 6px; padding: 4px 8px; cursor: pointer; }
+.submit { border: 0; border-radius: 10px; padding: 12px; min-height: 46px; font-weight: 700; font-size: 15px; cursor: pointer; }
+.submit.buy { background: var(--up); color: #06110b; }
+.submit.sell { background: var(--down); color: #170706; }
+.submit[disabled] { opacity: .5; cursor: not-allowed; }
+.confirm-ack { display: flex; gap: 8px; align-items: flex-start; font-size: 12.5px; color: var(--soft); }
+.kbd { font-size: 11px; color: var(--muted); line-height: 1.6; }
+kbd { border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px; padding: 0 5px; font: inherit; font-size: 11px; color: var(--soft); }
+
+/* Bottom tabs */
+.tabs { display: flex; gap: 4px; }
+.tabs button { background: none; border: 0; color: var(--muted); padding: 4px 8px; border-radius: 6px; cursor: pointer; }
+.tabs button[aria-selected="true"] { color: var(--ink); background: var(--panel-2); }
+.tbl { overflow: auto; flex: 1; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: right; padding: 0 var(--pad); height: var(--row); white-space: nowrap; }
+th { font-weight: 500; color: var(--muted); font-size: 11px; position: sticky; top: 0; background: var(--panel); }
+th:first-child, td:first-child { text-align: left; }
+tbody tr { border-top: 1px solid var(--line); }
+td button { background: none; border: 1px solid var(--line); border-radius: 6px; color: var(--soft); padding: 2px 8px; cursor: pointer; }
+.empty { padding: 24px var(--pad); color: var(--muted); }
+.toast { position: fixed; right: 16px; bottom: 16px; background: var(--panel-2); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; max-width: 340px; box-shadow: 0 16px 40px rgb(0 0 0 / .5); display: none; }
+.toast.on { display: block; }
+.toast button { margin-left: 10px; background: none; border: 1px solid var(--line); color: var(--ink); border-radius: 6px; padding: 3px 8px; cursor: pointer; }
+
+/* Mobile: the ticket and the book are the job, the chart is context */
+.mtabs { display: none; }
+@media (max-width: 1100px) {
+  .ws { grid-template-columns: minmax(0, 1fr) 320px; grid-template-rows: 380px auto 260px; }
+  .chart { grid-column: 1 / 3; grid-row: 1; }
+  .book { grid-column: 1; grid-row: 2; }
+  .ticket { grid-column: 2; grid-row: 2; }
+  .bottom { grid-column: 1 / 3; grid-row: 3; }
+  .app { height: auto; }
+  .book .side { max-height: 260px; }
+}
+@media (max-width: 700px) {
+  .mtabs { display: grid; grid-template-columns: repeat(3, 1fr); position: sticky; top: 0; z-index: 5; background: var(--panel); border-bottom: 1px solid var(--line); }
+  .mtabs button { background: none; border: 0; padding: 12px 0; min-height: 44px; color: var(--muted); border-bottom: 2px solid transparent; }
+  .mtabs button[aria-selected="true"] { color: var(--ink); border-color: var(--ink); font-weight: 600; }
+  .ws { display: flex; flex-direction: column; }
+  .ticket { order: -1; }
+  .book .side { max-height: 240px; }
+  .ws > .panel { display: none; }
+  .ws > .panel.show { display: flex; }
+  .chart.show { height: 360px; }
+  .ribbon .ctl, .ribbon .hide-m { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="sample" aria-label="About this prototype"><h1 class="vh">Strata Pro trading terminal, concept prototype</h1><span><strong>Concept prototype.</strong> Simulated market data, no real orders. Strata is a fictional exchange designed by Joan Martí Díez.</span><a href="https://campecha.com/work/strata-trading-terminal/">Read the case study</a></aside>
+
+  <header class="ribbon">
+    <div class="brand"><i aria-hidden="true"></i>Strata Pro</div>
+    <div class="pair"><b>BTC / CHF</b><span class="muted">Spot</span></div>
+    <div class="stat"><span>Last price</span><strong class="last num" id="last">0</strong></div>
+    <div class="stat hide-m"><span>24h change</span><strong class="num" id="chg">0</strong></div>
+    <div class="stat hide-m"><span>24h high</span><strong class="num" id="hi">0</strong></div>
+    <div class="stat hide-m"><span>24h low</span><strong class="num" id="lo">0</strong></div>
+    <div class="stat hide-m"><span>Fee, maker / taker</span><strong>0.16% / 0.26%</strong></div>
+    <div class="spacer"></div>
+    <div class="ctl"><span>Density</span><div class="seg" role="group" aria-label="Density"><button type="button" data-density="compact" aria-pressed="true">Compact</button><button type="button" data-density="comfortable" aria-pressed="false">Comfortable</button></div></div>
+    <div class="ctl"><span>Up and down colours</span><div class="seg" role="group" aria-label="Up and down colours"><button type="button" data-palette="standard" aria-pressed="true">Green and red</button><button type="button" data-palette="safe" aria-pressed="false">Blue and orange</button></div></div>
+  </header>
+
+  <div class="stage">
+    <div class="mtabs" role="tablist" aria-label="Views"><button role="tab" aria-selected="false" data-view="chart">Chart</button><button role="tab" aria-selected="true" data-view="trade">Trade</button><button role="tab" aria-selected="false" data-view="orders">Orders</button></div>
+    <main class="ws">
+      <section class="panel chart" aria-labelledby="ch-h" data-view="chart">
+        <div class="ph"><h2 id="ch-h">BTC / CHF price</h2><div class="tf" role="group" aria-label="Timeframe"><button type="button" aria-pressed="false">5m</button><button type="button" aria-pressed="true">15m</button><button type="button" aria-pressed="false">1h</button><button type="button" aria-pressed="false">4h</button></div></div>
+        <div class="chart-body"><canvas id="cv" role="img" aria-label="Candlestick chart of the simulated BTC to CHF price, with your open orders as dashed lines"></canvas></div>
+      </section>
+
+      <section class="panel book" aria-labelledby="bk-h" data-view="trade">
+        <div class="ph"><h2 id="bk-h">Order book</h2><label class="group"><span class="vh">Group prices by</span><select id="group"><option value="1">1</option><option value="5" selected>5</option><option value="10">10</option><option value="50">50</option></select></label></div>
+        <div class="cols"><span>Price CHF</span><span>Amount BTC</span><span>Total</span></div>
+        <div class="side asks" id="asks" aria-label="Asks, sell orders"></div>
+        <div class="spread"><span class="px num" id="mid">0</span><span class="muted num" id="spr">Spread 0</span></div>
+        <div class="side bids" id="bids" aria-label="Bids, buy orders"></div>
+      </section>
+
+      <section class="panel ticket" aria-labelledby="tk-h" data-view="trade">
+        <div class="ph"><h2 id="tk-h">Place order</h2><span class="muted num" id="bal"></span></div>
+        <form class="ticket-body" id="form" novalidate>
+          <div class="sides" role="group" aria-label="Side">
+            <button type="button" data-side="buy" aria-pressed="true"><span aria-hidden="true">▲</span> Buy</button>
+            <button type="button" data-side="sell" aria-pressed="false"><span aria-hidden="true">▼</span> Sell</button>
+          </div>
+          <div class="types" role="group" aria-label="Order type">
+            <button type="button" data-type="limit" aria-pressed="true">Limit</button>
+            <button type="button" data-type="market" aria-pressed="false">Market</button>
+            <button type="button" data-type="stop" aria-pressed="false">Stop limit</button>
+          </div>
+          <div class="field" id="f-stop" hidden><label for="stop">Trigger price <span>When the last price reaches it</span></label><div class="input"><input id="stop" inputmode="decimal" autocomplete="off"><span>CHF</span></div></div>
+          <div class="field" id="f-price"><label for="price">Limit price <span id="pricehint"></span></label><div class="input"><input id="price" inputmode="decimal" autocomplete="off"><span>CHF</span></div></div>
+          <div class="field"><label for="amt">Amount <span id="maxhint"></span></label><div class="input"><input id="amt" inputmode="decimal" autocomplete="off" placeholder="0.0000"><span>BTC</span></div>
+            <div class="pcts" role="group" aria-label="Share of available balance"><button type="button" data-pct="25">25%</button><button type="button" data-pct="50">50%</button><button type="button" data-pct="75">75%</button><button type="button" data-pct="100">Max</button></div>
+          </div>
+          <div class="opts"><label><input type="checkbox" id="post"> Post only</label><label><input type="checkbox" id="reduce"> Keep 10% as reserve</label></div>
+          <div class="sum" aria-live="polite">
+            <p class="sentence" id="sentence">Enter an amount to see what will happen.</p>
+            <div><span class="muted">Total</span><span class="num" id="total">0 CHF</span></div>
+            <div><span class="muted">Estimated fee</span><span class="num" id="fee">0 CHF</span></div>
+          </div>
+          <div class="checks" id="checks" aria-live="polite"></div>
+          <label class="confirm-ack" id="ack" hidden><input type="checkbox" id="ackbox"> <span id="acktext">I understand this order is far from the market price.</span></label>
+          <button class="submit buy" id="submit" type="submit">Buy BTC</button>
+          <p class="kbd"><kbd>B</kbd> buy <kbd>S</kbd> sell <kbd>/</kbd> amount <kbd>Esc</kbd> clear <kbd>Enter</kbd> place</p>
+        </form>
+      </section>
+
+      <section class="panel bottom" aria-labelledby="bt-h" data-view="orders">
+        <div class="ph"><h2 id="bt-h" class="vh">Your activity</h2><div class="tabs" role="tablist" aria-label="Your activity"><button role="tab" aria-selected="true" data-tab="open">Open orders <span id="nopen">0</span></button><button role="tab" aria-selected="false" data-tab="trades">Market trades</button></div><span class="muted">Balances: <span class="num" id="bals"></span></span></div>
+        <div class="tbl" id="tbl"></div>
+      </section>
+    </main>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+  const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fmt = (n, d = 0) => n.toLocaleString('de-CH', { minimumFractionDigits: d, maximumFractionDigits: d });
+  const arrow = (v) => (v >= 0 ? '▲' : '▼');
+  // Simulated market. Seeded so screenshots are repeatable.
+  let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  let px = 61240, open24 = 59870, hi = 61880, lo = 59410;
+  const candles = []; { let p = 60120; for (let i = 0; i < 90; i++) { const o = p; const c = o + (rnd() - .48) * 260; const h = Math.max(o, c) + rnd() * 120; const l = Math.min(o, c) - rnd() * 120; candles.push({ o, c, h, l }); p = c; } px = candles.at(-1).c; }
+  const state = { side: 'buy', type: 'limit', bal: { CHF: 25000, BTC: 0.42 }, orders: [], trades: [], group: 5 };
+
+  // Ribbon
+  function ribbon(prev) {
+    const d = px - open24, pc = d / open24 * 100;
+    const dir = px >= prev ? 'up' : 'down';
+    $('#last').innerHTML = `<span aria-hidden="true">${arrow(px - prev)}</span>${fmt(px, 1)}`;
+    $('#last').className = 'last num ' + dir;
+    $('#chg').textContent = `${d >= 0 ? '+' : '−'}${fmt(Math.abs(d), 1)} (${d >= 0 ? '+' : '−'}${fmt(Math.abs(pc), 2)}%)`;
+    $('#chg').className = 'num ' + (d >= 0 ? 'up' : 'down');
+    $('#hi').textContent = fmt(hi = Math.max(hi, px), 1); $('#lo').textContent = fmt(lo = Math.min(lo, px), 1);
+  }
+
+  // Order book
+  let book = { asks: [], bids: [] };
+  function makeBook() {
+    const g = state.group, best = Math.round(px / g) * g;
+    const mk = (s) => Array.from({ length: 22 }, (_, i) => { const p = s > 0 ? best + g * (i + 1) : best - g * i; return { p, a: +(0.02 + rnd() * (i < 3 ? 0.6 : 1.8)).toFixed(4) }; });
+    book.asks = mk(1); book.bids = mk(-1);
+  }
+  function renderBook() {
+    const rows = (lv, side) => { let t = 0; const out = lv.map((l) => (t += l.a, { ...l, t })); const max = out.at(-1).t; return out.map((l) => { const mine = state.orders.some((o) => Math.abs(o.price - l.p) < state.group / 2 && o.side === (side === 'asks' ? 'sell' : 'buy')); return `<button type="button" class="lvl${mine ? ' mine' : ''}" data-p="${l.p}" aria-label="${side === 'asks' ? 'Ask' : 'Bid'} ${fmt(l.p, 1)} CHF, ${fmt(l.a, 4)} BTC${mine ? ', includes your order' : ''}"><i style="width:${(l.t / max) * 100}%"></i><span class="${side === 'asks' ? 'down' : 'up'}">${fmt(l.p, 1)}</span><span>${fmt(l.a, 4)}</span><span class="muted">${fmt(l.t, 3)}</span></button>`; }); };
+    $('#asks').innerHTML = rows(book.asks, 'asks').reverse().join('');
+    $('#bids').innerHTML = rows(book.bids, 'bids').join('');
+    const sp = book.asks[0].p - book.bids[0].p;
+    $('#mid').innerHTML = `<span class="${px >= candles.at(-2).c ? 'up' : 'down'}"><span aria-hidden="true">${arrow(px - candles.at(-2).c)}</span> ${fmt(px, 1)}</span>`;
+    $('#spr').textContent = `Spread ${fmt(sp, 1)} (${fmt(sp / px * 100, 3)}%)`;
+  }
+  // Clicking a level fills the price. The ticket keeps the side; the book never places an order by itself.
+  document.addEventListener('click', (e) => { const b = e.target.closest('.lvl'); if (!b) return; if (state.type === 'market') setType('limit'); $('#price').value = fmt(+b.dataset.p, 1).replace(/’/g, ''); update(); $('#amt').focus(); });
+  $('#group').addEventListener('change', (e) => { state.group = +e.target.value; makeBook(); renderBook(); });
+
+  // Chart
+  const cv = $('#cv'), cx = cv.getContext('2d');
+  function draw() {
+    const r = cv.getBoundingClientRect(); if (!r.width) return; const dpr = devicePixelRatio || 1;
+    cv.width = r.width * dpr; cv.height = r.height * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const W = r.width - 64, H = r.height - 28, n = candles.length; const vis = candles.slice(-Math.max(30, Math.floor(W / 9)));
+    let mn = Math.min(...vis.map((c) => c.l)), mx = Math.max(...vis.map((c) => c.h)); state.orders.forEach((o) => { mn = Math.min(mn, o.price); mx = Math.max(mx, o.price); }); const padv = (mx - mn) * .08; mn -= padv; mx += padv;
+    const y = (v) => 10 + (1 - (v - mn) / (mx - mn)) * H; const cw = W / vis.length;
+    const css = getComputedStyle(document.documentElement); const up = css.getPropertyValue('--up').trim(), down = css.getPropertyValue('--down').trim();
+    cx.clearRect(0, 0, r.width, r.height); cx.font = '11px Schibsted, system-ui'; cx.fillStyle = '#8995a1'; cx.strokeStyle = '#1c242e'; cx.lineWidth = 1;
+    for (let i = 0; i <= 4; i++) { const v = mn + (mx - mn) * i / 4, yy = y(v); cx.beginPath(); cx.moveTo(0, yy); cx.lineTo(W, yy); cx.stroke(); cx.fillText(fmt(v, 0), W + 8, yy + 4); }
+    vis.forEach((c, i) => { const xx = i * cw + cw / 2, col = c.c >= c.o ? up : down; cx.strokeStyle = col; cx.fillStyle = col; cx.beginPath(); cx.moveTo(xx, y(c.h)); cx.lineTo(xx, y(c.l)); cx.stroke(); const t = y(Math.max(c.o, c.c)), b = Math.max(1, y(Math.min(c.o, c.c)) - t); if (c.c >= c.o) cx.fillRect(xx - cw * .32, t, cw * .64, b); else cx.strokeRect(xx - cw * .32 + .5, t + .5, cw * .64 - 1, b - 1); });
+    // Own orders as labelled dashed lines, so they never hide among the candles.
+    state.orders.forEach((o) => { const yy = y(o.price); cx.setLineDash([5, 4]); cx.strokeStyle = '#f4e46c'; cx.beginPath(); cx.moveTo(0, yy); cx.lineTo(W, yy); cx.stroke(); cx.setLineDash([]); cx.fillStyle = '#f4e46c'; const lbl = `${o.side === 'buy' ? 'Buy' : 'Sell'} ${fmt(o.amt, 4)}`; cx.fillText(lbl, 8, yy - 5); });
+    const ly = y(px); cx.fillStyle = px >= open24 ? up : down; cx.fillRect(W + 2, ly - 9, 62, 18); cx.fillStyle = '#0b0f14'; cx.fillText(fmt(px, 0), W + 8, ly + 4);
+  }
+  new ResizeObserver(draw).observe(cv);
+
+  // Ticket
+  const num = (s) => { const v = parseFloat(String(s).replace(/[’'\s]/g, '').replace(',', '.')); return isFinite(v) ? v : NaN; };
+  function setSide(s) { state.side = s; $$('.sides button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.side === s))); update(); }
+  function setType(t) { state.type = t; $$('.types button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.type === t))); $('#f-stop').hidden = t !== 'stop'; $('#f-price').querySelector('.input').classList.toggle('disabled', t === 'market'); $('#price').disabled = t === 'market'; $('#post').disabled = t !== 'limit'; update(); }
+  $$('.sides button').forEach((b) => b.addEventListener('click', () => setSide(b.dataset.side)));
+  $$('.types button').forEach((b) => b.addEventListener('click', () => setType(b.dataset.type)));
+  $$('.pcts button').forEach((b) => b.addEventListener('click', () => { const p = +b.dataset.pct / 100, price = state.type === 'market' ? px : (num($('#price').value) || px); const avail = state.side === 'buy' ? state.bal.CHF / price / 1.0026 : state.bal.BTC; $('#amt').value = (Math.floor(avail * p * 1e4) / 1e4).toFixed(4); update(); }));
+  ['#price', '#amt', '#stop', '#post', '#reduce', '#ackbox'].forEach((s) => $(s).addEventListener('input', update));
+
+  let locked = false;
+  function checks() {
+    const out = []; const price = state.type === 'market' ? (state.side === 'buy' ? book.asks[0].p : book.bids[0].p) : num($('#price').value); const amt = num($('#amt').value);
+    if (!(amt > 0)) return { out, block: true, price, amt };
+    const bestAsk = book.asks[0].p, bestBid = book.bids[0].p; const ref = state.side === 'buy' ? bestAsk : bestBid;
+    if (state.type !== 'market' && !(price > 0)) { out.push({ k: 'stop', t: 'Add a limit price.', d: 'Click a price in the order book to fill it in.' }); return { out, block: true, price, amt }; }
+    const notional = price * amt;
+    const avail = state.side === 'buy' ? state.bal.CHF : state.bal.BTC;
+    const need = state.side === 'buy' ? notional * 1.0026 : amt;
+    if (need > avail) out.push({ k: 'stop', t: `Not enough ${state.side === 'buy' ? 'CHF' : 'BTC'}.`, d: `You have ${state.side === 'buy' ? fmt(avail, 2) + ' CHF' : fmt(avail, 4) + ' BTC'} available.`, fix: 'max', fl: 'Use the maximum' });
+    // Price far from the market: warn at 3%, require an explicit acknowledgement at 10%.
+    const dev = (price - ref) / ref * 100;
+    const away = state.side === 'buy' ? dev : -dev;
+    if (state.type !== 'market' && Math.abs(dev) >= 3) out.push({ k: Math.abs(dev) >= 10 ? 'stop' : 'warn', t: `${fmt(Math.abs(dev), 1)}% ${dev > 0 ? 'above' : 'below'} the best ${state.side === 'buy' ? 'ask' : 'bid'}.`, d: away > 0 ? `You would pay up to ${fmt(Math.abs(price - ref) * amt, 0)} CHF more than the market price right now.` : 'Your order will wait in the book until the price moves this far.', ack: Math.abs(dev) >= 10 });
+    // A limit order that crosses the spread executes at once, as a taker. Offer post only as the fix.
+    const crosses = state.type === 'limit' && (state.side === 'buy' ? price >= bestAsk : price <= bestBid);
+    if (crosses && !$('#post').checked) out.push({ k: 'warn', t: 'This limit order fills immediately.', d: `It crosses the spread, so it trades now at the taker fee (0.26%) instead of waiting in the book.`, fix: 'post', fl: 'Make it post only' });
+    if (crosses && $('#post').checked) out.push({ k: 'stop', t: 'Post only would be rejected.', d: 'The price crosses the spread. Move it below the best ask, or turn post only off.' });
+    // Size check: an order much larger than usual, or larger than the visible book, gets a second look.
+    const depth = (state.side === 'buy' ? book.asks : book.bids).reduce((s, l) => s + l.a, 0);
+    if (state.type === 'market' && amt > depth * .5) out.push({ k: 'warn', t: 'Large market order.', d: `It would take ${fmt(amt / depth * 100, 0)}% of the visible book. Expect slippage; a limit order controls the price.` });
+    if (notional > 20000) out.push({ k: 'warn', t: `Large order: ${fmt(notional, 0)} CHF.`, d: 'Check the amount before you place it.' });
+    if ($('#reduce').checked && state.side === 'buy' && need > avail * .9) out.push({ k: 'stop', t: 'This would use your 10% reserve.', d: 'Lower the amount or switch the reserve off.' });
+    const ack = out.find((c) => c.ack);
+    const block = out.some((c) => c.k === 'stop' && !(c.ack && $('#ackbox').checked));
+    return { out, block, price, amt, ack, notional, crosses };
+  }
+  function update() {
+    const r = checks(); const sub = $('#submit');
+    sub.className = 'submit ' + state.side;
+    sub.textContent = `${state.side === 'buy' ? 'Buy' : 'Sell'} BTC`;
+    $('#pricehint').textContent = state.type === 'market' ? 'Best available price' : `Best ${state.side === 'buy' ? 'ask' : 'bid'} ${fmt(state.side === 'buy' ? book.asks[0].p : book.bids[0].p, 1)}`;
+    $('#maxhint').textContent = state.side === 'buy' ? `Available ${fmt(state.bal.CHF, 2)} CHF` : `Available ${fmt(state.bal.BTC, 4)} BTC`;
+    if (r.amt > 0 && r.price > 0) {
+      const fee = r.price * r.amt * (state.type === 'limit' && !r.crosses ? .0016 : .0026);
+      $('#total').textContent = `${fmt(r.price * r.amt, 2)} CHF`; $('#fee').textContent = `${fmt(fee, 2)} CHF`;
+      const verb = state.side === 'buy' ? 'Buy' : 'Sell';
+      $('#sentence').textContent = state.type === 'market' ? `${verb} ${fmt(r.amt, 4)} BTC now at the best available price, about ${fmt(r.price * r.amt + (state.side === 'buy' ? fee : -fee), 0)} CHF including the fee.`
+        : state.type === 'stop' ? `When the price reaches ${$('#stop').value || '…'} CHF, place an order to ${verb.toLowerCase()} ${fmt(r.amt, 4)} BTC at ${fmt(r.price, 1)} CHF.`
+        : `${verb} ${fmt(r.amt, 4)} BTC at ${state.side === 'buy' ? 'up to' : 'no less than'} ${fmt(r.price, 1)} CHF. ${r.crosses ? 'It fills now.' : 'It waits in the book until matched.'}`;
+    } else { $('#total').textContent = '0 CHF'; $('#fee').textContent = '0 CHF'; $('#sentence').textContent = 'Enter an amount to see what will happen.'; }
+    const icon = (k) => k === 'ok' ? '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2"/></svg>' : `<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5l7 13H1z" fill="none" stroke="${k === 'stop' ? '#ff7a6b' : '#f4c25b'}" stroke-width="1.6"/><path d="M8 6v4M8 11.6v1" stroke="${k === 'stop' ? '#ff7a6b' : '#f4c25b'}" stroke-width="1.6"/></svg>`;
+    const list = r.out.length ? r.out : (r.amt > 0 ? [{ k: 'ok', t: 'Checks passed.', d: 'Price near the market, enough balance, normal size.' }] : []);
+    $('#checks').innerHTML = list.map((c, i) => `<div class="check ${c.k}">${icon(c.k)}<div><b>${c.t}</b>${c.d}${c.fix ? `<br><button type="button" data-fix="${c.fix}">${c.fl}</button>` : ''}</div></div>`).join('');
+    $('#ack').hidden = !r.ack; if (!r.ack) $('#ackbox').checked = false;
+    sub.disabled = locked || r.block;
+  }
+  $('#checks').addEventListener('click', (e) => { const f = e.target.closest('[data-fix]'); if (!f) return; if (f.dataset.fix === 'post') $('#post').checked = true; if (f.dataset.fix === 'max') $('.pcts [data-pct="100"]').click(); update(); });
+
+  $('#form').addEventListener('submit', (e) => {
+    e.preventDefault(); const r = checks(); if (r.block || locked) return;
+    const o = { id: Date.now(), side: state.side, type: state.type, price: r.price, amt: r.amt, time: new Date() };
+    if (state.type === 'market' || r.crosses) { fill(o); toast(`${o.side === 'buy' ? 'Bought' : 'Sold'} ${fmt(o.amt, 4)} BTC at ${fmt(o.price, 1)} CHF.`); }
+    else { state.orders.push(o); if (o.side === 'buy') state.bal.CHF -= o.price * o.amt; else state.bal.BTC -= o.amt; toast(`Order placed: ${o.side} ${fmt(o.amt, 4)} BTC at ${fmt(o.price, 1)} CHF.`, o.id); }
+    // Same as a pro desk: block a double click for a moment and clear the amount, so the same order is not sent twice by accident.
+    $('#amt').value = ''; locked = true; update(); setTimeout(() => { locked = false; update(); }, 1500);
+    renderBottom(); renderBook(); draw(); bals();
+  });
+  function fill(o) { const fee = o.price * o.amt * .0026; if (o.side === 'buy') { state.bal.CHF -= o.price * o.amt + fee; state.bal.BTC += o.amt; } else { state.bal.BTC -= o.amt; state.bal.CHF += o.price * o.amt - fee; } }
+  function cancel(id) { const i = state.orders.findIndex((o) => o.id === id); if (i < 0) return; const o = state.orders[i]; state.orders.splice(i, 1); if (o.side === 'buy') state.bal.CHF += o.price * o.amt; else state.bal.BTC += o.amt; renderBottom(); renderBook(); draw(); bals(); update(); }
+  let tt; function toast(msg, undoId) { const t = $('#toast'); t.innerHTML = msg + (undoId ? `<button type="button" id="undo">Cancel order</button>` : ''); t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 6000); if (undoId) $('#undo').onclick = () => { cancel(undoId); t.classList.remove('on'); }; }
+  function bals() { $('#bals').textContent = `${fmt(state.bal.CHF, 2)} CHF, ${fmt(state.bal.BTC, 4)} BTC`; $('#bal').textContent = ''; $('#nopen').textContent = state.orders.length; }
+
+  // Bottom panel
+  let tab = 'open';
+  $$('.tabs [role=tab]').forEach((b) => b.addEventListener('click', () => { tab = b.dataset.tab; $$('.tabs [role=tab]').forEach((x) => x.setAttribute('aria-selected', String(x === b))); renderBottom(); }));
+  function renderBottom() {
+    if (tab === 'open') {
+      $('#tbl').innerHTML = state.orders.length ? `<table><thead><tr><th>Side</th><th>Type</th><th>Price CHF</th><th>Amount BTC</th><th>Distance</th><th></th></tr></thead><tbody>${state.orders.map((o) => `<tr><td class="${o.side === 'buy' ? 'up' : 'down'}"><span aria-hidden="true">${o.side === 'buy' ? '▲' : '▼'}</span> ${o.side === 'buy' ? 'Buy' : 'Sell'}</td><td>${o.type === 'stop' ? 'Stop limit' : 'Limit'}</td><td class="num">${fmt(o.price, 1)}</td><td class="num">${fmt(o.amt, 4)}</td><td class="num muted">${fmt((o.price - px) / px * 100, 2)}%</td><td><button type="button" data-cancel="${o.id}">Cancel</button></td></tr>`).join('')}</tbody></table>`
+        : `<p class="empty">No open orders. Click a price in the order book to start one.</p>`;
+    } else {
+      $('#tbl').innerHTML = `<table><thead><tr><th>Time</th><th>Price CHF</th><th>Amount BTC</th><th>Side</th></tr></thead><tbody>${state.trades.slice(0, 40).map((t) => `<tr><td class="muted">${t.time}</td><td class="num ${t.side === 'buy' ? 'up' : 'down'}"><span aria-hidden="true">${t.side === 'buy' ? '▲' : '▼'}</span> ${fmt(t.p, 1)}</td><td class="num">${fmt(t.a, 4)}</td><td>${t.side === 'buy' ? 'Buy' : 'Sell'}</td></tr>`).join('')}</tbody></table>`;
+    }
+  }
+  $('#tbl').addEventListener('click', (e) => { const b = e.target.closest('[data-cancel]'); if (b) cancel(+b.dataset.cancel); });
+
+  // Settings
+  $$('[data-density]').forEach((b) => b.addEventListener('click', () => { document.documentElement.dataset.density = b.dataset.density; $$('[data-density]').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); draw(); }));
+  $$('[data-palette]').forEach((b) => b.addEventListener('click', () => { document.documentElement.dataset.palette = b.dataset.palette; $$('[data-palette]').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); draw(); }));
+  $$('.tf button').forEach((b) => b.addEventListener('click', () => $$('.tf button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)))));
+  // Mobile views
+  function view(v) { $$('.mtabs [role=tab]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.view === v))); $$('.ws > .panel').forEach((p) => p.classList.toggle('show', p.dataset.view === v)); draw(); }
+  $$('.mtabs [role=tab]').forEach((b) => b.addEventListener('click', () => view(b.dataset.view))); view('trade');
+
+  // Keyboard shortcuts, only when not typing in a field
+  document.addEventListener('keydown', (e) => {
+    const typing = e.target.matches('input, select, textarea');
+    if (e.key === 'Escape') { $('#amt').value = ''; $('#price').value = ''; update(); return; }
+    if (typing || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.key === 'b' || e.key === 'B') setSide('buy');
+    if (e.key === 's' || e.key === 'S') setSide('sell');
+    if (e.key === '/') { e.preventDefault(); $('#amt').focus(); }
+  });
+
+  // Tick
+  function tick() {
+    const prev = px; px += (rnd() - .5) * 38; const last = candles.at(-1); last.c = px; last.h = Math.max(last.h, px); last.l = Math.min(last.l, px);
+    if (rnd() < .08) candles.push({ o: px, c: px, h: px, l: px });
+    const side = px >= prev ? 'buy' : 'sell'; const d = new Date(); state.trades.unshift({ p: px, a: +(rnd() * .4).toFixed(4), side, time: d.toLocaleTimeString('de-CH') });
+    // Resting orders fill when the price reaches them.
+    state.orders.slice().forEach((o) => { if ((o.side === 'buy' && px <= o.price) || (o.side === 'sell' && px >= o.price)) { state.orders.splice(state.orders.indexOf(o), 1); if (o.side === 'buy') state.bal.BTC += o.amt; else state.bal.CHF += o.price * o.amt; toast(`Filled: ${o.side} ${fmt(o.amt, 4)} BTC at ${fmt(o.price, 1)} CHF.`); bals(); } });
+    makeBook(); ribbon(prev); renderBook(); draw(); if (tab === 'trades') renderBottom(); update();
+  }
+  makeBook(); ribbon(px); renderBook(); setType('limit'); $('#price').value = String(book.bids[0].p); renderBottom(); bals(); update();
+  for (let i = 0; i < 20; i++) state.trades.push({ p: px + (rnd() - .5) * 40, a: +(rnd() * .4).toFixed(4), side: rnd() > .5 ? 'buy' : 'sell', time: new Date(Date.now() - i * 4000).toLocaleTimeString('de-CH') });
+  if (!reduce) setInterval(tick, 1200);
+}
+</script>
+</body>
+</html>
