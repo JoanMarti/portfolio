@@ -22,6 +22,8 @@ const en = {
   footer: {
     title: 'Have a complex product that needs to feel simple?',
     email: 'Email',
+    copy: 'Copy email',
+    copied: 'Email copied',
     call: 'Book a 30-minute call',
     cv: 'Download CV (PDF)',
     elsewhere: 'Elsewhere',
@@ -140,6 +142,8 @@ const de: Dict = {
   footer: {
     title: 'Ein komplexes Produkt, das sich einfach anfühlen soll?',
     email: 'E-Mail',
+    copy: 'E-Mail kopieren',
+    copied: 'E-Mail kopiert',
     call: 'Gespräch von 30 Minuten buchen',
     cv: 'Lebenslauf herunterladen (PDF)',
     elsewhere: 'Weitere Profile',
@@ -256,6 +260,8 @@ const es: Dict = {
   footer: {
     title: '¿Tienes un producto complejo que debería sentirse sencillo?',
     email: 'Escribir a',
+    copy: 'Copiar email',
+    copied: 'Email copiado',
     call: 'Reservar una llamada de 30 minutos',
     cv: 'Descargar CV (PDF)',
     elsewhere: 'En otras webs',

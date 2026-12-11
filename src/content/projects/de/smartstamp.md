@@ -157,22 +157,12 @@ Die erste Oberfläche war dunkel, mit der orangen Markenfarbe im Header und eine
   <figure>
     <span class="tag">Version 1, Design</span>
     <img src="/projects/smartstamp/home-v1-dark.webp" alt="Startseite der Version 1 im dunklen Design: oranger Header mit Begrüssung und Suche, Umschalter zwischen Spaces und übertragenen Werken und ein Raster aus acht Spaces." />
-    <p class="compare-note">Die Startseite als Raster von Spaces. Übertragungen liegen hinter einem Umschalter.</p>
-  </figure>
-  <figure>
-    <span class="tag">Version 1 in TestFlight</span>
-    <img src="/projects/smartstamp/home-v1-build.webp" alt="Screenshot des ersten Builds in TestFlight im September 2025: Smartstamp-Logo, Umschalter zwischen Spaces und übertragenen Werken, ein Test-Space und ein Button zum Registrieren." />
-    <p class="compare-note">Der erste Build in TestFlight. Im Test zeigte sich, wie leer die Startseite für neue Nutzer wirkte.</p>
-  </figure>
-  <figure>
-    <span class="tag">Version 2, Redesign</span>
-    <img src="/projects/smartstamp/home-v2.webp" alt="Startseite der Version 2 im hellen Design: Begrüssung, Premium-Banner und horizontale Bereiche für Spaces, neueste Werkeinträge, QR-Einträge, Prüfungen und Übertragungen, mit einem Button zum Registrieren." />
-    <p class="compare-note">Eine helle Startseite aus Bereichen für Spaces, Einträge, Prüfungen und Übertragungen, jeweils einen Tipp von der vollständigen Liste entfernt.</p>
+    <figcaption class="compare-note">Die Startseite als Raster von Spaces. Übertragungen liegen hinter einem Umschalter.</figcaption>
   </figure>
   <figure>
     <span class="tag tag--new">Version 3, aktuell</span>
     <img src="/projects/smartstamp/home-v3.webp" alt="Startseite der Version 3 auf einem Telefon: Smartstamp-Logo und Suche, oben ein Button zum Registrieren, ein Hinweis an Pro-Nutzer, ihre Identität zu bestätigen, Schnellaktionen für Prüfen, Übertragen und weitere Optionen, ein Bereich mit Kunstwerken und eine Navigation mit Home, Actions, Feedback und Profile." />
-    <p class="compare-note">Die aktuelle Version: die Hauptaktion zuerst, Schnellaktionen in Reichweite und eine klarere Navigation.</p>
+    <figcaption class="compare-note">Die aktuelle Version: die Hauptaktion zuerst, Schnellaktionen in Reichweite und eine klarere Navigation.</figcaption>
   </figure>
 </div>
 

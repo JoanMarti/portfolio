@@ -119,11 +119,11 @@ The home screen is a grid of large tiles with a colour accent for each category,
 <div class="compare compare--wide">
   <figure>
     <img src="/projects/audi/home-screen.webp" alt="The home screen with eight large tiles and the persistent left bar" />
-    <p class="compare-note">Home: large tiles, a colour accent per category and the persistent left bar.</p>
+    <figcaption class="compare-note">Home: large tiles, a colour accent per category and the persistent left bar.</figcaption>
   </figure>
   <figure>
     <img src="/projects/audi/home-tiles.webp" alt="Close view of the home tiles for navigation, car, telephone and media" />
-    <p class="compare-note">Tiles readable at a glance, with icon, label and colour working together.</p>
+    <figcaption class="compare-note">Tiles readable at a glance, with icon, label and colour working together.</figcaption>
   </figure>
 </div>
 

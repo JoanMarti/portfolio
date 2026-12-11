@@ -161,11 +161,11 @@ The interaction pattern explains how to use it, with dos and don’ts:
 <div class="compare compare--wide">
   <figure>
     <img src="/projects/crealogix/button-definition.webp" alt="Button definition page with types, structure, states, sizes and variants" />
-    <p class="compare-note">Definition: types, structure, states, sizes per device and variants.</p>
+    <figcaption class="compare-note">Definition: types, structure, states, sizes per device and variants.</figcaption>
   </figure>
   <figure>
     <img src="/projects/crealogix/button-pattern.webp" alt="Button interaction pattern page with general guidelines and dos and don’ts" />
-    <p class="compare-note">Interaction pattern: usage rules, dos and don’ts and behaviour in forms.</p>
+    <figcaption class="compare-note">Interaction pattern: usage rules, dos and don’ts and behaviour in forms.</figcaption>
   </figure>
 </div>
 

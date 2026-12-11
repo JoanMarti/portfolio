@@ -119,11 +119,11 @@ La pantalla de inicio es una cuadrícula de mosaicos grandes con un color de ace
 <div class="compare compare--wide">
   <figure>
     <img src="/projects/audi/home-screen.webp" alt="La pantalla de inicio con ocho mosaicos grandes y la barra fija de la izquierda" />
-    <p class="compare-note">Inicio: mosaicos grandes, un color por categoría y la barra fija de la izquierda.</p>
+    <figcaption class="compare-note">Inicio: mosaicos grandes, un color por categoría y la barra fija de la izquierda.</figcaption>
   </figure>
   <figure>
     <img src="/projects/audi/home-tiles.webp" alt="Detalle de los mosaicos de navegación, coche, teléfono y multimedia" />
-    <p class="compare-note">Mosaicos que se leen de un vistazo: icono, texto y color trabajan juntos.</p>
+    <figcaption class="compare-note">Mosaicos que se leen de un vistazo: icono, texto y color trabajan juntos.</figcaption>
   </figure>
 </div>
 

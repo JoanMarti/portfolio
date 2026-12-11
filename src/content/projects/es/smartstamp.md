@@ -157,22 +157,12 @@ La primera interfaz era oscura, con el naranja de la marca en la cabecera y una 
   <figure>
     <span class="tag">Versión 1, diseño</span>
     <img src="/projects/smartstamp/home-v1-dark.webp" alt="Home de la versión 1 en tema oscuro: cabecera naranja con saludo y búsqueda, un selector entre Spaces y obras transferidas, y una cuadrícula de ocho spaces." />
-    <p class="compare-note">La home como cuadrícula de spaces. Las transferencias quedan detrás de un selector.</p>
-  </figure>
-  <figure>
-    <span class="tag">Versión 1 en TestFlight</span>
-    <img src="/projects/smartstamp/home-v1-build.webp" alt="Captura de la primera build en TestFlight en septiembre de 2025: logo de Smartstamp, selector entre Spaces y obras transferidas, un space de prueba y un botón para registrar obra." />
-    <p class="compare-note">La primera build en TestFlight. Al probarla se vio lo vacía que se sentía la home para un usuario nuevo.</p>
-  </figure>
-  <figure>
-    <span class="tag">Versión 2, rediseño</span>
-    <img src="/projects/smartstamp/home-v2.webp" alt="Home de la versión 2 en tema claro: saludo, un banner premium y secciones horizontales de spaces, últimos registros de obras, registros con QR, verificaciones y transferencias, con un botón para registrar obra." />
-    <p class="compare-note">Una home clara hecha de secciones para spaces, registros, verificaciones y transferencias, cada una a un toque de su lista completa.</p>
+    <figcaption class="compare-note">La home como cuadrícula de spaces. Las transferencias quedan detrás de un selector.</figcaption>
   </figure>
   <figure>
     <span class="tag tag--new">Versión 3, actual</span>
     <img src="/projects/smartstamp/home-v3.webp" alt="Home de la versión 3 en un móvil: logo de Smartstamp y búsqueda, un botón para registrar obra arriba, un aviso para que los usuarios Pro verifiquen su identidad, acciones rápidas para verificar, transferir y más opciones, una sección de obras y una navegación con Home, Actions, Feedback y Profile." />
-    <p class="compare-note">La versión actual: la acción principal primero, acciones rápidas a mano y una navegación más clara.</p>
+    <figcaption class="compare-note">La versión actual: la acción principal primero, acciones rápidas a mano y una navegación más clara.</figcaption>
   </figure>
 </div>
 

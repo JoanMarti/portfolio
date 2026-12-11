@@ -161,11 +161,11 @@ El patrón de interacción explica cómo usarlo, con lo que sí y lo que no:
 <div class="compare compare--wide">
   <figure>
     <img src="/projects/crealogix/button-definition.webp" alt="Página de definición del botón con tipos, estructura, estados, tamaños y variantes" />
-    <p class="compare-note">Definición: tipos, estructura, estados, tamaños por dispositivo y variantes.</p>
+    <figcaption class="compare-note">Definición: tipos, estructura, estados, tamaños por dispositivo y variantes.</figcaption>
   </figure>
   <figure>
     <img src="/projects/crealogix/button-pattern.webp" alt="Página del patrón de interacción del botón con pautas y lo que sí y lo que no" />
-    <p class="compare-note">Patrón de interacción: reglas de uso, lo que sí y lo que no, y comportamiento en formularios.</p>
+    <figcaption class="compare-note">Patrón de interacción: reglas de uso, lo que sí y lo que no, y comportamiento en formularios.</figcaption>
   </figure>
 </div>
 

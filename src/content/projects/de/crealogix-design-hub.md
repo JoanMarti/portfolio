@@ -161,11 +161,11 @@ Das Interaktionsmuster erklärt die Anwendung, mit Dos und Don’ts:
 <div class="compare compare--wide">
   <figure>
     <img src="/projects/crealogix/button-definition.webp" alt="Definitionsseite des Buttons mit Typen, Aufbau, Zuständen, Grössen und Varianten" />
-    <p class="compare-note">Definition: Typen, Aufbau, Zustände, Grössen pro Gerät und Varianten.</p>
+    <figcaption class="compare-note">Definition: Typen, Aufbau, Zustände, Grössen pro Gerät und Varianten.</figcaption>
   </figure>
   <figure>
     <img src="/projects/crealogix/button-pattern.webp" alt="Interaktionsmuster des Buttons mit Richtlinien und Dos und Don’ts" />
-    <p class="compare-note">Interaktionsmuster: Regeln, Dos und Don’ts und Verhalten in Formularen.</p>
+    <figcaption class="compare-note">Interaktionsmuster: Regeln, Dos und Don’ts und Verhalten in Formularen.</figcaption>
   </figure>
 </div>
 

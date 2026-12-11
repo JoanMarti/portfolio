@@ -157,22 +157,12 @@ The first interface was dark, with the orange brand colour in the header and a h
   <figure>
     <span class="tag">Version 1 design</span>
     <img src="/projects/smartstamp/home-v1-dark.webp" alt="Version 1 home screen in a dark theme: orange header with greeting and search, a toggle between Spaces and Transferred artwork, and a grid of eight spaces." />
-    <p class="compare-note">Home as a grid of spaces. Transfers sit behind a toggle.</p>
-  </figure>
-  <figure>
-    <span class="tag">Version 1 in TestFlight</span>
-    <img src="/projects/smartstamp/home-v1-build.webp" alt="Screenshot of the first build running in TestFlight in September 2025: Smartstamp logo, a Spaces and Transferred Artworks toggle, one test space and a Register artwork button." />
-    <p class="compare-note">The first build in TestFlight. Testing it showed how empty the home felt for new users.</p>
-  </figure>
-  <figure>
-    <span class="tag">Version 2 redesign</span>
-    <img src="/projects/smartstamp/home-v2.webp" alt="Version 2 home screen in a light theme: greeting, a premium banner, and horizontal sections for spaces, latest artwork records, QR records, verifications and transfers, with a Register artwork button." />
-    <p class="compare-note">A light home made of sections for spaces, records, verifications and transfers, each one tap away from its full list.</p>
+    <figcaption class="compare-note">Home as a grid of spaces. Transfers sit behind a toggle.</figcaption>
   </figure>
   <figure>
     <span class="tag tag--new">Version 3, latest</span>
     <img src="/projects/smartstamp/home-v3.webp" alt="Version 3 home screen on a phone: Smartstamp logo and search, a Register Artwork button at the top, a banner asking Pro users to verify their identity, quick actions for Verify Artwork, Transfer Artwork and More Options, an Artworks section, and a navigation bar with Home, Actions, Feedback and Profile." />
-    <p class="compare-note">The latest version: the main action first, quick actions within reach and a clearer navigation.</p>
+    <figcaption class="compare-note">The latest version: the main action first, quick actions within reach and a clearer navigation.</figcaption>
   </figure>
 </div>
 <!-- TODO: confirm which parts of version 1 you received and which you designed. -->

@@ -119,11 +119,11 @@ Der Home-Bildschirm ist ein Raster grosser Kacheln mit einer Farbakzentuierung p
 <div class="compare compare--wide">
   <figure>
     <img src="/projects/audi/home-screen.webp" alt="Der Home-Bildschirm mit acht grossen Kacheln und der festen linken Leiste" />
-    <p class="compare-note">Home: grosse Kacheln, ein Farbakzent pro Kategorie und die feste linke Leiste.</p>
+    <figcaption class="compare-note">Home: grosse Kacheln, ein Farbakzent pro Kategorie und die feste linke Leiste.</figcaption>
   </figure>
   <figure>
     <img src="/projects/audi/home-tiles.webp" alt="Nahaufnahme der Kacheln für Navigation, Fahrzeug, Telefon und Medien" />
-    <p class="compare-note">Kacheln, die man auf einen Blick liest: Icon, Beschriftung und Farbe wirken zusammen.</p>
+    <figcaption class="compare-note">Kacheln, die man auf einen Blick liest: Icon, Beschriftung und Farbe wirken zusammen.</figcaption>
   </figure>
 </div>
 
