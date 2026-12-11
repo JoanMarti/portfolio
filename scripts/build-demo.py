@@ -97,6 +97,16 @@ function lit() {{
   ws.forEach((w, i) => w.classList.toggle('on', i < n));
 }}
 addEventListener('scroll', lit, {{ passive: true }});
+// Copy email works after the footer is swapped on each view.
+document.addEventListener('click', (e) => {{
+  const b = e.target.closest && e.target.closest('.copy-email');
+  if (!b || b.dataset.bound) return;
+  e.stopImmediatePropagation();
+  const label = b.textContent;
+  const done = () => {{ b.textContent = b.dataset.done; setTimeout(() => (b.textContent = label), 2400); }};
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(b.dataset.email).then(done, () => (b.textContent = b.dataset.email));
+  else b.textContent = b.dataset.email;
+}}, true);
 let obs = [];
 function caseTools() {{
   obs.forEach(o => o.disconnect()); obs = [];
