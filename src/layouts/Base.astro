@@ -210,6 +210,7 @@ const hasCv = existsSync(`public/${site.cv}`);
         function room() {
           var h = box.hidden ? 0 : box.offsetHeight + 32;
           document.documentElement.style.scrollPaddingBottom = h ? h + 'px' : '';
+          document.documentElement.style.setProperty('--consent-h', h ? h + 'px' : '0px');
           // Room goes inside the footer, so the extra space keeps the footer colour.
           var f = document.querySelector('.site-footer');
           if (f) f.style.paddingBottom = h ? (h + 40) + 'px' : '';

@@ -107,7 +107,10 @@ const jsonLd = caseJsonLd({ d, lang, pageUrl, image: new URL(ogImage ?? '/og-pri
 
     {toc.length >= 6 && (
       <nav class="toc wrap" aria-labelledby="toc-h">
-        <h2 id="toc-h">{t.toc}</h2>
+        <div class="toc-head">
+          <h2 id="toc-h">{t.toc}</h2>
+          <button type="button" class="fold-all" hidden aria-pressed="false" data-open={t.expandAll} data-close={t.collapseAll}>{t.expandAll}</button>
+        </div>
         <ol>
           {toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}
         </ol>
@@ -140,8 +143,32 @@ const jsonLd = caseJsonLd({ d, lang, pageUrl, image: new URL(ogImage ?? '/og-pri
         <span class="next-art cs-art" style={`--accent: ${accentFor(next.slug)}`} aria-hidden="true"><Cover data={next.data} lang={lang} /></span>
       </a>
     </nav>
+    {toc.length >= 6 && <a class="to-index" href="#toc-h" hidden>{t.toIndex}</a>}
   </article>
   <script>
+    // Expand or collapse every folded section at once.
+    const folds = [...document.querySelectorAll<HTMLDetailsElement>('.prose details.fold')];
+    const all = document.querySelector<HTMLButtonElement>('.fold-all');
+    if (all && folds.length) {
+      all.hidden = false;
+      const sync = () => {
+        const open = folds.every((d) => d.open);
+        all.textContent = open ? all.dataset.close! : all.dataset.open!;
+        all.setAttribute('aria-pressed', String(open));
+      };
+      all.addEventListener('click', () => { const open = !folds.every((d) => d.open); folds.forEach((d) => (d.open = open)); sync(); });
+      folds.forEach((d) => d.addEventListener('toggle', sync));
+    }
+    // A small link back to the index, shown while reading below it.
+    const toc = document.querySelector('.toc');
+    const pill = document.querySelector<HTMLElement>('.to-index');
+    const end = document.querySelector('.next');
+    if (toc && pill && 'IntersectionObserver' in window) {
+      let past = false, atEnd = false;
+      const show = () => { pill.hidden = !(past && !atEnd); };
+      new IntersectionObserver(([e]) => { past = !e.isIntersecting && e.boundingClientRect.top < 0; show(); }).observe(toc);
+      if (end) new IntersectionObserver(([e]) => { atEnd = e.isIntersecting; show(); }).observe(end);
+    }
     const openTarget = () => {
       const id = decodeURIComponent(location.hash.slice(1));
       const el = id ? document.getElementById(id) : null;
@@ -195,7 +222,16 @@ const jsonLd = caseJsonLd({ d, lang, pageUrl, image: new URL(ogImage ?? '/og-pri
   .m-method { font-size: var(--step--1); line-height: 1.45; }
 
   .toc { margin-top: clamp(48px, 7vw, 80px); }
-  .toc h2 { font-size: var(--step-2); padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+  .toc-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+  .toc h2 { font-size: var(--step-2); scroll-margin-top: 32px; }
+  .fold-all { background: none; border: 1px solid var(--line); border-radius: 999px; color: var(--ink); font: inherit; font-size: var(--step--1); font-weight: 600; padding: 8px 14px; min-height: 36px; cursor: pointer; }
+  .fold-all:hover { border-color: var(--accent); color: var(--accent); }
+  .fold-all[hidden] { display: none; }
+  .to-index { position: fixed; left: 16px; bottom: 16px; z-index: 40; background: var(--paper-2); color: var(--ink); border: 1px solid var(--line); border-radius: 999px; padding: 10px 16px; font-size: var(--step--1); font-weight: 600; text-decoration: none; box-shadow: 0 8px 24px rgb(0 0 0 / .35); }
+  .to-index::before { content: '↑ '; color: var(--accent); }
+  .to-index:hover { border-color: var(--accent); }
+  .to-index[hidden] { display: none; }
+  @media (max-width: 560px) { .to-index { bottom: calc(8px + var(--consent-h, 0px)); left: 8px; } }
   .toc ol { margin: 20px 0 0; padding: 0; list-style: none; counter-reset: toc; columns: 2 280px; column-gap: 48px; }
   .toc li { counter-increment: toc; break-inside: avoid; display: flex; gap: 12px; padding: 7px 0; font-size: var(--step--1); }
   .toc li::before { content: counter(toc, decimal-leading-zero); color: var(--accent); font-variant-numeric: tabular-nums; }
