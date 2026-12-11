@@ -97,7 +97,27 @@ function lit() {{
   ws.forEach((w, i) => w.classList.toggle('on', i < n));
 }}
 addEventListener('scroll', lit, {{ passive: true }});
+let obs = [];
+function caseTools() {{
+  obs.forEach(o => o.disconnect()); obs = [];
+  const folds = [...main.querySelectorAll('.prose details.fold')];
+  const all = main.querySelector('.fold-all');
+  if (all && folds.length) {{
+    all.hidden = false;
+    const sync = () => {{ const open = folds.every(d => d.open); all.textContent = open ? all.dataset.close : all.dataset.open; all.setAttribute('aria-pressed', String(open)); }};
+    all.addEventListener('click', () => {{ const open = !folds.every(d => d.open); folds.forEach(d => (d.open = open)); sync(); }});
+    folds.forEach(d => d.addEventListener('toggle', sync));
+  }}
+  const toc = main.querySelector('.toc'), pill = main.querySelector('.to-index'), end = main.querySelector('.next');
+  if (toc && pill && 'IntersectionObserver' in window) {{
+    let past = false, atEnd = false;
+    const showPill = () => {{ pill.hidden = !(past && !atEnd); }};
+    const a = new IntersectionObserver(([e]) => {{ past = !e.isIntersecting && e.boundingClientRect.top < 0; showPill(); }}); a.observe(toc); obs.push(a);
+    if (end) {{ const b = new IntersectionObserver(([e]) => {{ atEnd = e.isIntersecting; showPill(); }}); b.observe(end); obs.push(b); }}
+  }}
+}}
 function initView() {{
+  caseTools();
   const st = main.querySelector('.lit');
   if (st && !calm) {{ st.classList.add('dim'); lit(); }}
   const hero = main.querySelector('.hero');
