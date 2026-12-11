@@ -11,8 +11,8 @@ duration: "2 years"
 tools: [Adobe Analytics, Figma, Guerrilla testing, A/B testing]
 cover: loop
 shot:
-  src: /projects/coches-net/home-v2-desktop.webp
-  alt: "The Coches.net home on desktop with large entry points to each pre-filtered listing."
+  src: /projects/coches-net/home-v2-mobile.webp
+  alt: "The Coches.net home on mobile with large entry points to each pre-filtered listing."
 fold: [2, 3]
 featured: true
 order: 5

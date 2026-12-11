@@ -47,7 +47,7 @@ La pregunta que teníamos que responder era:
 
 ## Qué hice
 
-Me incorporé a IBM iX Suiza como Lead UX/UI Designer para el programa de innovación de Julius Baer. Era un proyecto de validación, no un rediseño. Nuestro trabajo consistía en reducir el riesgo de una gran inversión antes de hacerla.
+Me incorporé a IBM iX Suiza como Senior UX/UI Designer para el programa de innovación de Julius Baer. Era un proyecto de validación, no un rediseño. Nuestro trabajo consistía en reducir el riesgo de una gran inversión antes de hacerla.
 
 **Investigar con las personas que importan.** Clientes de alto patrimonio, clientes recomendados por asesores, inversores recurrentes, asesores de banca privada y responsables internos de cumplimiento. Usé IA para resumir entrevistas y agrupar patrones, sobre todo el lenguaje emocional en torno a la confianza y la inquietud, y revisé cada resultado a mano porque el contexto es muy delicado.
 

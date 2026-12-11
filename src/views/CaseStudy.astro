@@ -84,9 +84,9 @@ const jsonLd = caseJsonLd({ d, lang, pageUrl, image: new URL(ogImage ?? '/og-hom
         {d.tools.length > 0 && (
           <div><dt>{t.facts.tools}</dt><dd>{d.tools.join(', ')}</dd></div>
         )}
-        {d.links.map((l) => (
-          <div><dt>{t.facts.link}</dt><dd><a href={l.href} rel="noopener">{l.label}</a></dd></div>
-        ))}
+        {d.links.length > 0 && (
+          <div class="facts-links"><dt>{t.facts.link}</dt><dd>{d.links.map((l) => <a href={l.href} rel="noopener">{l.label}</a>)}</dd></div>
+        )}
       </dl>
     </section>
 
@@ -166,8 +166,10 @@ const jsonLd = caseJsonLd({ d, lang, pageUrl, image: new URL(ogImage ?? '/og-hom
   .shot { margin: 0; background: #eceef1; border-radius: var(--radius-lg); padding: clamp(14px, 2vw, 22px); }
   .shot-l { margin: 0 0 12px; font-size: 13px; font-weight: 650; color: #18212b; }
   .shot a { display: block; }
+  .facts-links { grid-column: span 2; }
+  .facts-links dd { display: grid; gap: 6px; justify-items: start; }
   .shot-note { margin: 12px 0 0; font-size: 12.5px; line-height: 1.45; color: #4a5560; }
-  .shot img { display: block; width: 100%; max-height: 560px; object-fit: contain; border-radius: 6px; }
+  .shot img { display: block; width: 100%; max-height: 520px; object-fit: contain; border-radius: 6px; }
   .facts { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 18px 28px; padding-top: 24px; border-top: 1px solid var(--line); font-size: var(--step--1); }
   .facts dt { color: var(--muted); }
   .facts dd { margin: 2px 0 0; font-weight: 500; }

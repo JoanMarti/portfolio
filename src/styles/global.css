@@ -83,6 +83,8 @@ p { margin: 0; text-wrap: pretty; }
   padding-bottom: 16px; border-bottom: 1px solid var(--line); margin-bottom: 32px;
 }
 .section-head h2 { font-size: var(--step-3); line-height: 1.05; }
+.section-head > a { white-space: nowrap; }
+@media (max-width: 560px) { .section-head { flex-wrap: wrap; } }
 
 /* Long-form text inside case studies */
 .prose { max-width: none; }

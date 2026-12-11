@@ -11,8 +11,8 @@ duration: "2 Jahre"
 tools: [Adobe Analytics, Figma, Guerrilla-Tests, A/B-Tests]
 cover: loop
 shot:
-  src: /projects/coches-net/home-v2-desktop.webp
-  alt: "Die Coches.net-Startseite auf dem Desktop mit grossen Einstiegen zu jeder vorgefilterten Inseratliste."
+  src: /projects/coches-net/home-v2-mobile.webp
+  alt: "Die Coches.net-Startseite auf dem Smartphone mit grossen Einstiegen in jede vorgefilterte Liste."
 fold: [2, 3]
 featured: true
 order: 5

@@ -11,8 +11,8 @@ duration: "2 años"
 tools: [Adobe Analytics, Figma, Tests de guerrilla, Tests A/B]
 cover: loop
 shot:
-  src: /projects/coches-net/home-v2-desktop.webp
-  alt: "La home de Coches.net en escritorio con accesos grandes a cada listado ya filtrado."
+  src: /projects/coches-net/home-v2-mobile.webp
+  alt: "La home de Coches.net en móvil con grandes accesos a cada listado prefiltrado."
 fold: [2, 3]
 featured: true
 order: 5

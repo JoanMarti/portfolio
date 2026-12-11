@@ -1,4 +1,4 @@
-// Career timeline shown on the About page, copied from LinkedIn (titles, companies, places and dates).
+// Career timeline shown on the About page, aligned with the CV (titles, companies, places and dates).
 import type { Lang } from '../lib/i18n';
 
 type T = Record<Lang, string>;
@@ -87,41 +87,15 @@ export const experience: Role[] = [
   },
   {
     role: 'Senior UX/UI Designer',
-    company: 'Webrepublic AG',
-    place: { en: 'Zurich (on site)', de: 'Zürich (vor Ort)', es: 'Zúrich (presencial)' },
-    start: '2021-11', end: '2022-03',
-    type: fullTime,
-    note: {
-      en: 'Founded and led the first UX team inside the SEO division, joining UX strategy and SEO practice.',
-      de: 'Aufbau und Leitung des ersten UX-Teams in der SEO-Abteilung, als Brücke zwischen UX-Strategie und SEO.',
-      es: 'Creé y lideré el primer equipo de UX dentro del área de SEO, uniendo estrategia de UX y SEO.',
-    },
-  },
-  {
-    role: 'Lead UX/UI Designer and Design Systems Specialist',
     company: 'Crealogix Group',
-    group: 'crealogix',
-    place: barcelona,
-    start: '2020-04', end: '2021-11',
+    place: { en: 'Zurich and Barcelona', de: 'Zürich und Barcelona', es: 'Zúrich y Barcelona' },
+    start: '2019-10', end: '2021-11',
     type: fullTime,
     caseStudy: 'crealogix-design-hub',
     note: {
-      en: 'Multi-brand design system for private, wealth, retail and corporate banking in Europe and the Middle East. Managed designers as direct reports. Clients included Julius Baer, Credit Suisse and J. Safra Sarasin.',
-      de: 'Multi-Brand-Designsystem für Private, Wealth, Retail und Corporate Banking in Europa und dem Nahen Osten. Führung von Designern als direkte Mitarbeitende. Kunden u. a. Julius Bär, Credit Suisse und J. Safra Sarasin.',
-      es: 'Design system multimarca para banca privada, patrimonial, minorista y corporativa en Europa y Oriente Medio. Diseñadores a mi cargo. Clientes como Julius Baer, Credit Suisse y J. Safra Sarasin.',
-    },
-  },
-  {
-    role: 'Senior UX/UI and Product Designer',
-    company: 'Crealogix Group',
-    group: 'crealogix',
-    place: zurich,
-    start: '2019-10', end: '2020-03',
-    type: fullTime,
-    note: {
-      en: 'User research and a modular design system for private and retail banking platforms, later adopted by several banking clients.',
-      de: 'Nutzerforschung und ein modulares Designsystem für Private- und Retail-Banking-Plattformen, später von mehreren Bankkunden übernommen.',
-      es: 'Investigación con usuarios y un design system modular para plataformas de banca privada y minorista, adoptado después por varios bancos.',
+      en: 'Multi-brand design system for private, wealth, retail and corporate banking in Europe and the Middle East, starting from user research and a modular system later adopted by several banks. Managed designers as direct reports. Clients included Julius Baer, Credit Suisse and J. Safra Sarasin.',
+      de: 'Multi-Brand-Designsystem für Private, Wealth, Retail und Corporate Banking in Europa und dem Nahen Osten, ausgehend von Nutzerforschung und einem modularen System, das später mehrere Banken übernahmen. Führung von Designern als direkte Mitarbeitende. Kunden u. a. Julius Bär, Credit Suisse und J. Safra Sarasin.',
+      es: 'Design system multimarca para banca privada, patrimonial, minorista y corporativa en Europa y Oriente Medio, a partir de investigación con usuarios y un sistema modular que adoptaron después varios bancos. Diseñadores a mi cargo. Clientes como Julius Baer, Credit Suisse y J. Safra Sarasin.',
     },
   },
   {
@@ -184,8 +158,8 @@ export const experience: Role[] = [
     },
   },
   {
-    role: 'Senior User Interface Designer',
-    company: 'Uedelhoven GmbH & Co. KG',
+    role: 'UX/Interaction Designer',
+    company: 'Volkswagen Group',
     place: { en: 'Munich, Germany', de: 'München, Deutschland', es: 'Múnich, Alemania' },
     start: '2015-11', end: '2016-06',
     caseStudy: 'audi-a6-hmi',

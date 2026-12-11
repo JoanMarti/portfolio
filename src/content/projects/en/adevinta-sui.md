@@ -2,7 +2,7 @@
 title: "SUI design system"
 headline: "One design system for four marketplaces"
 summary: "From a Sketch UI kit to SUI, the shared React design system behind Coches.net, Fotocasa, Milanuncios and Habitaclia, themed per brand and open source."
-client: "Adevinta Spain (Coches.net, Fotocasa, Milanuncios, Habitaclia)"
+client: "Adevinta Spain"
 sector: "Online marketplaces"
 year: "2017 to 2019"
 role: "Senior UX/UI Designer, Growth and Retention"

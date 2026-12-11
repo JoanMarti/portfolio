@@ -35,7 +35,7 @@ for (const slug of slugs) {
     .by span{display:block;font-weight:400;color:#5a6570;margin-top:4px}
     img{width:100%;border-radius:20px;display:block}
   </style></head><body><div><div class="k">Case study · ${sector}</div><h1>${title}</h1><p>${headline}</p>
-    <div class="by">Joan Martí Díez<span>Senior Product Designer · campecha.com</span></div></div>
+    <div class="by">Joan Martí Díez<span>Principal Product Designer · campecha.com</span></div></div>
     <img src="data:image/png;base64,${shot}"></body></html>`, { waitUntil: 'networkidle' });
   await card.screenshot({ path: `public/og/${slug}.png` });
   console.log('og', slug);

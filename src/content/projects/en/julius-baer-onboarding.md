@@ -47,7 +47,7 @@ The question we had to answer was:
 
 ## What I did
 
-I joined IBM iX Switzerland as Lead UX/UI Designer for Julius Baer’s innovation programme. This was a validation project, not a redesign. Our job was to reduce the risk of a large investment before it was made.
+I joined IBM iX Switzerland as Senior UX/UI Designer for Julius Baer’s innovation programme. This was a validation project, not a redesign. Our job was to reduce the risk of a large investment before it was made.
 
 **Research with the people who matter.** High-net-worth clients, clients referred by advisors, returning investors, private advisors and internal compliance stakeholders. I used AI to summarise interviews and cluster patterns, especially the emotional language around trust and anxiety, and checked every output by hand because the context is so sensitive.
 

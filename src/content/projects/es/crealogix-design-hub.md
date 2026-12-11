@@ -5,7 +5,7 @@ summary: "Un design system multimarca y unos estándares de UX compartidos con l
 client: Crealogix
 sector: "Software bancario (SaaS)"
 year: "2019 a 2021"
-role: "Lead UX/UI Designer and Design Systems Specialist"
+role: "Senior UX/UI Designer"
 team: "Diseñadores a mi cargo, Producto, Ingeniería y equipos de cliente en Suiza, España y Alemania"
 duration: "2 años y 2 meses"
 # TODO (Joan): number of banks live on the system, time to onboard a new bank or brand theme before and after,

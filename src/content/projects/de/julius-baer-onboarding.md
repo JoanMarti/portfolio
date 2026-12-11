@@ -47,7 +47,7 @@ Die Frage, die wir beantworten mussten:
 
 ## Was ich tat
 
-Ich kam als Lead UX/UI Designer zu IBM iX Schweiz für das Innovationsprogramm von Julius Bär. Es war ein Validierungsprojekt und kein Redesign. Unsere Aufgabe war, das Risiko einer grossen Investition zu senken, bevor sie getätigt wurde.
+Ich kam als Senior UX/UI Designer zu IBM iX Schweiz für das Innovationsprogramm von Julius Bär. Es war ein Validierungsprojekt und kein Redesign. Unsere Aufgabe war, das Risiko einer grossen Investition zu senken, bevor sie getätigt wurde.
 
 **Forschung mit den Menschen, auf die es ankommt.** Vermögende Privatkunden, von Beratern empfohlene Kunden, wiederkehrende Investoren, Kundenberater und interne Compliance-Verantwortliche. Mit KI habe ich Interviews zusammengefasst und Muster gruppiert, besonders die emotionale Sprache rund um Vertrauen und Unsicherheit. Wegen des sensiblen Kontexts habe ich jedes Ergebnis von Hand geprüft.
 

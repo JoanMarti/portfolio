@@ -5,7 +5,7 @@ summary: Informationsarchitektur und Interaktionsmodell für das vernetzte Infot
 client: Audi (Volkswagen Konzern)
 sector: Automobil
 year: "2015 bis 2016"
-role: "Senior User Interface Designer (HMI), Uedelhoven für Audi"
+role: "UX/Interaction Designer (HMI), Volkswagen Group"
 team: UX, HMI-Entwicklung sowie Software- und Hardware-Teams
 duration: "8 Monate"
 tools: [Informationsarchitektur, Interaktionsdesign, Sprachinteraktion, High-Fidelity-Prototyping, Tests im Simulator]

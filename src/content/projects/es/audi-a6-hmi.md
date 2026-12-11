@@ -5,7 +5,7 @@ summary: Arquitectura de la información y modelo de interacción del sistema de
 client: Audi (Grupo Volkswagen)
 sector: Automoción
 year: "2015 a 2016"
-role: "Senior User Interface Designer (HMI), Uedelhoven para Audi"
+role: "UX/Interaction Designer (HMI), Volkswagen Group"
 team: UX, ingeniería de HMI y equipos de software y hardware
 duration: "8 meses"
 tools: [Arquitectura de la información, Diseño de interacción, Interacción por voz, Prototipos de alta fidelidad, Tests en simulador]

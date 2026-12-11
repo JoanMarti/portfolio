@@ -31,7 +31,7 @@ const html = `<!doctype html><html><head>
 <main>
   <div class="by"><img src="data:image/webp;base64,${photo}" alt=""><div><strong>Joan Martí Díez</strong><span>Zug, Switzerland</span></div></div>
   <div class="url">campecha.com</div>
-  <h1>Design where mistakes are expensive. <span>Senior Product Designer.</span></h1>
+  <h1>Design where mistakes are expensive. <span>Principal Product Designer.</span></h1>
   <p>16 years designing complex, data-heavy products in fintech, trading and marketplaces.</p>
 </main></body></html>`;
 

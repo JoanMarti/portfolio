@@ -5,7 +5,7 @@ summary: Information architecture and interaction model for the connected Audi A
 client: Audi (Volkswagen Group)
 sector: Automotive
 year: "2015 to 2016"
-role: "Senior User Interface Designer (HMI), Uedelhoven for Audi"
+role: "UX/Interaction Designer (HMI), Volkswagen Group"
 team: UX, HMI engineering, software and hardware teams
 duration: "8 months"
 tools: [Information architecture, Interaction design, Voice interaction, High-fidelity prototyping, Simulator testing]
