@@ -1,5 +1,5 @@
 // Share image for the home page and every page without its own (1200x630).
-// Usage: NODE_PATH=$(npm root -g) node scripts/og-home.mjs  → writes public/og-home.png; rebuild afterwards.
+// Usage: NODE_PATH=$(npm root -g) node scripts/og-home.mjs  → writes public/og-principal.png; rebuild afterwards.
 import { createRequire } from 'node:module';
 import { readFileSync } from 'node:fs';
 const { chromium } = createRequire(import.meta.url)('playwright');
@@ -38,5 +38,5 @@ const html = `<!doctype html><html><head>
 const b = await chromium.launch();
 const p = await b.newPage({ viewport: { width: 1200, height: 630 } });
 await p.setContent(html, { waitUntil: 'networkidle' });
-await p.screenshot({ path: process.argv[2] || 'public/og-home.png' });
+await p.screenshot({ path: process.argv[2] || 'public/og-principal.png' });
 await b.close();

@@ -44,7 +44,7 @@ const seoTitle = {
 }[lang];
 const ogImage = existsSync(`public/og/${project.slug}.png`) ? `/og/${project.slug}.png` : undefined;
 const pageUrl = new URL(href(lang, `/work/${project.slug}/`), Astro.site).href;
-const jsonLd = caseJsonLd({ d, lang, pageUrl, image: new URL(ogImage ?? '/og-home.png', Astro.site).href, home: new URL(href(lang, '/'), Astro.site).href, site: Astro.site! });
+const jsonLd = caseJsonLd({ d, lang, pageUrl, image: new URL(ogImage ?? '/og-principal.png', Astro.site).href, home: new URL(href(lang, '/'), Astro.site).href, site: Astro.site! });
 ---
 
 <Base lang={lang} path={`/work/${project.slug}/`} title={d.title} seoTitle={seoTitle} description={d.summary} current="work" alternates={[...langs]} image={ogImage} imageAlt={`${d.title}: ${d.headline}`} ogType="article" jsonLd={jsonLd}>
