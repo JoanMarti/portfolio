@@ -119,31 +119,24 @@ Um 9.40 Uhr gibt es das Interview, und auch die Funktion zum Zurückgehen. Trotz
 - **Die Startseite hat drei Ebenen.** Messgrössen: erster Klick und Scrolltiefe.
 - **Alle wählen ihre Themen und Sendungen.** Messgrössen: wiederkehrende Besuche und vollständige Profile.
 
-## Zwei Richtungen, eine Entscheidung
+## Die heutige Startseite und der Vorschlag
 
-Bevor ich ins Detail ging, verglich ich zwei Ansätze mit denselben Bausteinen.
+Derselbe erste Bildschirm, vorher und nachher.
 
 <div class="compare compare--wide">
   <figure>
-    <span class="tag">Richtung A: Live zuerst</span>
-    <img src="/projects/rac1/wireframe-a.webp" alt="Wireframe der Richtung A: Die laufende Sendung füllt den Kopfbereich mit der Liste ihrer Momente, darunter Beiträge zum Thema auf Sendung." loading="lazy" />
-    <figcaption class="compare-note">Die Startseite beginnt mit dem, was jetzt läuft.</figcaption>
+    <span class="tag">Heutige Startseite von RAC1</span>
+    <img src="/projects/rac1/before.webp" alt="Massstabsgetreue Nachbildung der heutigen RAC1-Startseite auf dem Desktop: oben der Live-Player, eine Leiste mit Menülinks, eine Anzeige von 970 × 250 und ein Raster gleich aussehender Nachrichtenkarten." loading="lazy" />
+    <figcaption class="compare-note">Eine Leiste ohne Marken, Werbung vor den Nachrichten und Schlagzeilen, die alle gleich wiegen.</figcaption>
   </figure>
   <figure>
-    <span class="tag">Richtung B: eine Startseite zum Hören</span>
-    <img src="/projects/rac1/wireframe-b.webp" alt="Wireframe der Richtung B: eine rote Leiste mit dem Live-Programm und eine Nachrichtenseite, auf der jedes Thema ein Audio von RAC1 und einen Text von La Vanguardia hat." loading="lazy" />
-    <figcaption class="compare-note">Die Startseite beginnt mit Nachrichten, und jede lässt sich hören.</figcaption>
+    <span class="tag">Vorschlag</span>
+    <img src="/projects/rac1/proposal-top.webp" alt="Vorgeschlagene Startseite auf dem Desktop: die laufende Sendung mit grossem Namen, die Sendungen des Tages und eine Audiowelle entlang des Programms." loading="lazy" />
+    <figcaption class="compare-note">Was gerade läuft, steht vorne, das Programm direkt daneben.</figcaption>
   </figure>
 </div>
 
-| Variante | A: Live zuerst | B: eine Startseite zum Hören |
-| --- | --- | --- |
-| Ansatz | Das Live-Publikum bleibt länger | Wer zum Lesen kommt, beginnt zu hören |
-| Wer am meisten gewinnt | Marta | Laia und Ramon |
-| Arbeit der Redaktion | Momente benennen | Audio und Text pro Thema verbinden |
-| Risiko | Nachrichten beginnen weiter unten | Live-Radio verliert die Hauptrolle |
-
-Ich habe mich für A entschieden. Live-Radio kann nur RAC1 bieten, und die Momente lösen den schlimmsten Punkt auf Martas Weg. Aus B habe ich zwei Ideen übernommen: Audio direkt unter der Schlagzeile und ein Text von La Vanguardia in jedem Beitrag.
+Der Vorschlag stellt Live-Radio an den Anfang. Das kann nur RAC1 bieten, und die Momente lösen den schwierigsten Punkt in Martas Weg. Die Nachrichten sind einen Scroll entfernt, mit Audio direkt unter jeder Schlagzeile und einem Text von La Vanguardia in jeder Meldung.
 
 ### Meine Meinung geändert
 

@@ -119,31 +119,24 @@ A las 9.40 la entrevista existe, la función para retroceder también, y aun as�
 - **La portada tiene tres niveles.** Mediría el primer clic y la profundidad de scroll.
 - **Cada oyente elige sus temas y programas.** Mediría las visitas que se repiten y los perfiles completados.
 
-## Dos direcciones, una decisión
+## La portada actual y la propuesta
 
-Antes de entrar en el detalle comparé dos apuestas con las mismas piezas.
+La misma primera pantalla, antes y después.
 
 <div class="compare compare--wide">
   <figure>
-    <span class="tag">Dirección A: el directo primero</span>
-    <img src="/projects/rac1/wireframe-a.webp" alt="Wireframe de la dirección A: el programa en directo ocupa la cabecera con la lista de sus momentos y, debajo, noticias del tema del que se habla en antena." loading="lazy" />
-    <figcaption class="compare-note">La portada empieza por lo que suena ahora.</figcaption>
+    <span class="tag">Portada actual de RAC1</span>
+    <img src="/projects/rac1/before.webp" alt="Recreación a escala de la portada actual de RAC1 en escritorio: el reproductor del directo arriba, una barra de enlaces del menú, un anuncio de 970 × 250 y una cuadrícula de noticias que parecen todas iguales." loading="lazy" />
+    <figcaption class="compare-note">Una barra sin marcas, un anuncio antes de las noticias y titulares que pesan todos lo mismo.</figcaption>
   </figure>
   <figure>
-    <span class="tag">Dirección B: una portada que se escucha</span>
-    <img src="/projects/rac1/wireframe-b.webp" alt="Wireframe de la dirección B: una barra roja con el directo y una portada de noticias donde cada tema tiene un audio de RAC1 y una lectura de La Vanguardia." loading="lazy" />
-    <figcaption class="compare-note">La portada empieza por las noticias, y cada una se puede oír.</figcaption>
+    <span class="tag">Propuesta</span>
+    <img src="/projects/rac1/proposal-top.webp" alt="Portada propuesta en escritorio: el programa en antena con su nombre en grande, los programas del día y una onda de audio a lo largo de la parrilla." loading="lazy" />
+    <figcaption class="compare-note">Lo que suena manda, y la parrilla está justo al lado.</figcaption>
   </figure>
 </div>
 
-| Opción | A: el directo primero | B: una portada que se escucha |
-| --- | --- | --- |
-| Apuesta | Que el oyente del directo se quede más tiempo | Que quien viene a leer empiece a escuchar |
-| Quién gana más | Marta | Laia y Ramon |
-| Trabajo de redacción | Poner nombre a los momentos | Emparejar audio y lectura en cada tema |
-| Riesgo | Las noticias empiezan más abajo | El directo pierde protagonismo |
-
-Elegí la A. El directo es lo que solo RAC1 puede ofrecer, y los momentos resuelven el peor punto del recorrido de Marta. De la B me quedé con dos ideas: el audio justo debajo del titular y la lectura de La Vanguardia dentro de cada noticia.
+La propuesta pone el directo primero. Es lo que solo RAC1 puede ofrecer, y los momentos resuelven el peor punto del recorrido de Marta. Las noticias quedan a un scroll, con audio justo debajo de cada titular y una lectura de La Vanguardia dentro de cada noticia.
 
 ### Un cambio de opinión
 

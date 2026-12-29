@@ -119,31 +119,24 @@ At 9.40 the interview exists, and so does the function to go back, yet Marta can
 - **The home has three levels.** I would measure the first click and scroll depth.
 - **Each listener picks topics and shows.** I would measure repeat visits and completed profiles.
 
-## Two directions, one decision
+## The current home and the proposal
 
-Before going into detail I compared two bets built from the same pieces.
+Same first screen, before and after.
 
 <div class="compare compare--wide">
   <figure>
-    <span class="tag">Direction A: live first</span>
-    <img src="/projects/rac1/wireframe-a.webp" alt="Wireframe of direction A: the live show fills the header with the list of its moments and, below, stories on the topic being discussed on air." loading="lazy" />
-    <figcaption class="compare-note">The home starts with what is on now.</figcaption>
+    <span class="tag">Current RAC1 home</span>
+    <img src="/projects/rac1/before.webp" alt="Scale recreation of the current RAC1 home on desktop: the live player at the top, a bar of menu links, a 970 × 250 ad and a grid of news cards that all look alike." loading="lazy" />
+    <figcaption class="compare-note">A bar with no marks, an ad before the news and headlines that all weigh the same.</figcaption>
   </figure>
   <figure>
-    <span class="tag">Direction B: a home you can listen to</span>
-    <img src="/projects/rac1/wireframe-b.webp" alt="Wireframe of direction B: a red bar with live radio and a news home where each topic has audio from RAC1 and a read from La Vanguardia." loading="lazy" />
-    <figcaption class="compare-note">The home starts with the news, and every story can be heard.</figcaption>
+    <span class="tag">Proposal</span>
+    <img src="/projects/rac1/proposal-top.webp" alt="Proposed home on desktop: the show on air with its name in large type, today’s programmes and an audio wave across the schedule." loading="lazy" />
+    <figcaption class="compare-note">What is on air leads, and the schedule sits right beside it.</figcaption>
   </figure>
 </div>
 
-| Option | A: live first | B: a home you can listen to |
-| --- | --- | --- |
-| Bet | Live listeners stay longer | People who come to read start to listen |
-| Who gains most | Marta | Laia and Ramon |
-| Work for the newsroom | Naming the moments | Pairing audio and reading on each topic |
-| Risk | News starts further down | Live radio loses its lead role |
-
-I chose A. Live radio is what only RAC1 can offer, and the moments fix the worst point in Marta’s journey. I kept two ideas from B: audio right below the headline, and a read from La Vanguardia inside each story.
+The proposal puts live radio first. It is what only RAC1 can offer, and the moments fix the worst point in Marta’s journey. The news stays one scroll away, with audio right below each headline and a read from La Vanguardia inside each story.
 
 ### Changing my mind
 
