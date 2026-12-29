@@ -27,6 +27,8 @@ def part(name):
         body = body.replace(f'href="{k}"', f'href="{v}"')
     # Accessibility fixes on top of the design files: the mobile scroller takes keyboard focus,
     # and faded future moments keep readable contrast.
+    # The original RAC1 logo, on the black header
+    body = body.replace('aria-label="RAC1, portada">RAC1</a>', 'aria-label="RAC1, portada"><img src="logo-rac1.png" alt="" width="48" height="48"></a>')
     body = body.replace('<div class="cov">', '<div class="cov" tabindex="0">')
     body = body.replace('<span class="num" style="display:block;padding-top:8px">fins a les 12</span></span>', '<span class="num" style="display:block;padding-top:8px;opacity:1">fins a les 12</span></span>')
     body = re.sub(r'<span style="flex:([\d.]+) 1 0;opacity:\.3">(<svg)', r'<span style="flex:\1 1 0"><svg style="opacity:.3"', body)
@@ -56,6 +58,9 @@ NOTE_CSS = """<style>
 @media (max-width:899px){.proto-note{padding:16px 16px 120px}}
 :root .top{background:#000;color:#fff;border-bottom-color:#000}
 :root .top nav a{color:#fff}
+:root .top .logo{display:flex;align-items:center;line-height:0}
+:root .top .logo img{display:block;width:48px;height:48px}
+@media (max-width:899px){:root .top .logo img{width:40px;height:40px}}
 :root .top nav a:hover{color:#fff;text-decoration:underline;text-underline-offset:6px}
 :root .top .ico{background:#26252a;color:#fff}
 :root .top .pill{color:#fff;border-color:#fff}
