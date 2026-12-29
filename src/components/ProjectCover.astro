@@ -4,7 +4,7 @@
 // A case study can use a real image instead: see coverImage in src/content.config.ts.
 import type { Lang } from '../lib/i18n';
 interface Props {
-  kind: 'layers' | 'tenants' | 'branching' | 'loop' | 'hmi' | 'mood' | 'signals' | 'ia' | 'wealth' | 'terminal';
+  kind: 'layers' | 'tenants' | 'branching' | 'loop' | 'hmi' | 'mood' | 'signals' | 'ia' | 'wealth' | 'terminal' | 'onair';
   label: string;
   size?: 'large' | 'small';
   lang?: Lang;
@@ -24,6 +24,7 @@ const T = {
     iaBefore: 'Before: six branches', iaAfter: 'After: four tabs', iaLevels: '5 levels → 1 tap',
     wSources: ['Current account', 'Savings', 'Portfolio', 'Pillar 3a', 'Pension fund', 'Property'], wNet: 'Net worth', wHealth: 'health', wRead: 'Read-only, one view',
     tAsks: 'Asks', tBids: 'Bids', tTicket: 'Buy 0.15 BTC', tChecks: ['Price near the market', 'Enough balance', 'Normal size'], tWarn: 'Far from the market', tAck: 'Confirm to place',
+    rBefore: 'Today: a bar with no marks', rAfter: 'Redesign: moments with a name', rM: [['6.00', 'News'], ['8.30', 'Debate'], ['9.05', 'Interview'], ['9.35', 'Sports'], ['9.50', 'Housing']], rFoot: 'You jump to a moment, not to a minute',
   },
   de: {
     templates: 'Vorlagen', components: 'Komponenten', tokens: 'Tokens',
@@ -36,6 +37,7 @@ const T = {
     iaBefore: 'Vorher: sechs Äste', iaAfter: 'Nachher: vier Tabs', iaLevels: '5 Ebenen → 1 Tipp',
     wSources: ['Privatkonto', 'Sparkonto', 'Depot', 'Säule 3a', 'Pensionskasse', 'Immobilie'], wNet: 'Nettovermögen', wHealth: 'Gesundheit', wRead: 'Nur lesen, eine Ansicht',
     tAsks: 'Verkauf', tBids: 'Kauf', tTicket: '0,15 BTC kaufen', tChecks: ['Preis nahe am Markt', 'Genug Guthaben', 'Normale Grösse'], tWarn: 'Weit vom Markt', tAck: 'Zum Platzieren bestätigen',
+    rBefore: 'Heute: ein Balken ohne Marken', rAfter: 'Redesign: Momente mit Namen', rM: [['6.00', 'News'], ['8.30', 'Runde'], ['9.05', 'Interview'], ['9.35', 'Sport'], ['9.50', 'Wohnen']], rFoot: 'Man springt zu einem Moment, nicht zu einer Minute',
   },
   es: {
     templates: 'Plantillas', components: 'Componentes', tokens: 'Tokens',
@@ -48,6 +50,7 @@ const T = {
     iaBefore: 'Antes: seis ramas', iaAfter: 'Después: cuatro pestañas', iaLevels: '5 niveles → 1 toque',
     wSources: ['Cuenta corriente', 'Ahorro', 'Cartera', 'Pilar 3a', 'Fondo de pensiones', 'Inmueble'], wNet: 'Patrimonio neto', wHealth: 'salud', wRead: 'Solo lectura, una vista',
     tAsks: 'Ventas', tBids: 'Compras', tTicket: 'Comprar 0,15 BTC', tChecks: ['Precio cerca del mercado', 'Saldo suficiente', 'Tamaño normal'], tWarn: 'Lejos del mercado', tAck: 'Confirmar para enviar',
+    rBefore: 'Hoy: una barra sin marcas', rAfter: 'Rediseño: momentos con nombre', rM: [['6.00', 'Noticias'], ['8.30', 'Tertulia'], ['9.05', 'Entrevista'], ['9.35', 'Deportes'], ['9.50', 'Vivienda']], rFoot: 'Se salta a un momento, no a un minuto',
   },
 }[lang];
 
@@ -64,6 +67,13 @@ const onCircle = (i: number, n: number, r: number, cx = 400, cy = 250, start = -
 const loopSteps = T.loop;
 const sources = ['Strava', 'WHOOP', 'Garmin', 'Suunto', 'Wahoo', 'Intervals', 'TrainingPeaks'];
 const moods = T.moods;
+// Radio wave: five named moments, one highlighted.
+const airSegs = [14, 9, 11, 7, 8];
+const airWave = airSegs.flatMap((n, seg) => Array.from({ length: n }, (_, i) => {
+  const before = airSegs.slice(0, seg).reduce((a, b) => a + b, 0);
+  const k = before + i;
+  return { x: 60 + k * 12.6 + seg * 14, h: 18 + Math.abs(Math.sin(k * 1.7) * 46 + Math.sin(k * 0.63) * 34), seg, first: i === 0 };
+}));
 const bars = [18, 34, 52, 40, 70, 88, 64, 96, 78, 58, 84, 110, 92, 66, 48, 74, 102, 86, 60, 42, 56, 38, 26, 16];
 ---
 
@@ -350,6 +360,31 @@ const bars = [18, 34, 52, 40, 70, 88, 64, 96, 78, 58, 84, 110, 92, 66, 48, 74, 1
         ))}
         <rect x="456" y="362" width="278" height="44" rx="10" class="c-accent-fill" />
         <text x="595" y="390" text-anchor="middle" class="c-label c-small c-on-accent">{T.tAck}</text>
+      </g>
+    )}
+
+    {kind === 'onair' && (
+      <g>
+        <text x="60" y="62" class="c-label c-small c-faded-text">{T.rBefore}</text>
+        <g class="c-faded">
+          <line x1="60" y1="98" x2="740" y2="98" class="c-line c-thick" />
+          <circle cx="452" cy="98" r="13" class="c-ink-fill" />
+        </g>
+        <text x="60" y="180" class="c-label c-small">{T.rAfter}</text>
+        <rect x={airWave[23].x - 14} y="196" width={airWave[33].x - airWave[23].x + 28} height="206" rx="14" class="c-plane" />
+        {airWave.map((b) => (
+          <rect x={b.x - 3} y={310 - b.h / 2} width="6" height={b.h} rx="3" class={b.seg === 2 ? 'c-accent-fill' : 'c-ink-fill'} opacity={b.seg > 2 ? 0.4 : 1} />
+        ))}
+        <circle cx={airWave[23].x + 14} cy="228" r="15" class="c-accent-fill" />
+        <path d={`M ${airWave[23].x + 9.5} 220 l 13 8 l -13 8 z`} style="fill: #0c1117" />
+        <text x={airWave[23].x + 40} y="234" class="c-label c-small">{T.rM[2][0]}</text>
+        {airWave.filter((b) => b.first).map((b, i) => (
+          <g>
+            {i !== 2 && <text x={b.x - 3} y="386" class="c-label c-small c-faded-text">{T.rM[i][0]}</text>}
+            <text x={b.x - 3} y={i === 2 ? 386 : 408} class="c-label c-small">{T.rM[i][1]}</text>
+          </g>
+        ))}
+        <text x="60" y="460" class="c-label">{T.rFoot}</text>
       </g>
     )}
 

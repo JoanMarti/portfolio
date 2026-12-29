@@ -10,5 +10,6 @@ export const accents: Record<string, string> = {
   'audi-a6-hmi': '#c9d1d9',
   instamusic: '#ff6fb1',
   'strata-trading-terminal': '#f4e46c',
+  rac1: '#ffb0b5',
 };
 export const accentFor = (slug: string) => accents[slug] ?? '#5b7cff';

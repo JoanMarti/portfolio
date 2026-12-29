@@ -31,6 +31,7 @@ Case accents (`accentFor(slug)`), used for the cover glow, the client label on t
 | AthleteOS | `#2fd6a1` |
 | Audi A6 HMI | `#c9d1d9` |
 | Instamusic | `#ff6fb1` |
+| RAC1 | `#ffb0b5` |
 
 There is no light mode. Screens and documents from projects sit on a light panel (`#eceef1`) so they keep their own colours.
 
