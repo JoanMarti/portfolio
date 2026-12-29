@@ -18,11 +18,15 @@ const projects = await getProjects(lang);
 const productWork = projects.filter((p) => p.data.discipline.includes('product'));
 // The three cases that best show principal-level work open the page; the rest follow below.
 const top = ['adevinta-sui', 'crealogix-design-hub', 'julius-baer-onboarding'];
-const order = ['smartstamp', 'coches-net-exploration-hub', 'strata-trading-terminal', 'finora'];
+const order = ['smartstamp', 'coches-net-exploration-hub'];
+// Own concepts get their own section, so client work reads on its own.
+const sideOrder = ['strata-trading-terminal', 'finora', 'athleteos', 'rac1'];
+const isSide = (p: (typeof projects)[number]) => p.data.kind === 'side-project';
 const rank = (slug: string) => (order.indexOf(slug) + 1 || 99);
 const lead = top.map((slug) => productWork.find((p) => p.slug === slug)).filter((p) => p !== undefined);
-const featured = productWork.filter((p) => p.data.featured && !top.includes(p.slug)).sort((a, b) => rank(a.slug) - rank(b.slug));
-const more = productWork.filter((p) => !p.data.featured);
+const featured = productWork.filter((p) => p.data.featured && !isSide(p) && !top.includes(p.slug)).sort((a, b) => rank(a.slug) - rank(b.slug));
+const more = productWork.filter((p) => !p.data.featured && !isSide(p));
+const side = projects.filter(isSide).sort((a, b) => (sideOrder.indexOf(a.slug) + 1 || 99) - (sideOrder.indexOf(b.slug) + 1 || 99));
 const visualCases = projects.filter((p) => p.data.discipline.includes('visual'));
 const bySlug = Object.fromEntries(projects.map((p) => [p.slug, p]));
 const work = (slug: string) => href(lang, `/work/${slug}/`);
@@ -135,13 +139,35 @@ const quote = recommendations[0];
               <p class="meta muted">
                 <span>{p.data.title}</span>
                 {filled(p.data.year) && <span>{p.data.year}</span>}
-                {p.data.kind === 'side-project' && <span class="tag">{t.side}</span>}
               </p>
               <h3>{p.data.headline}</h3>
             </a>
           </article>
         ))}
       </div>
+
+      {side.length > 0 && (
+        <section class="side" aria-labelledby="side-h">
+          <div class="side-head">
+            <h3 id="side-h">{t.sideTitle}</h3>
+            <p class="muted">{t.sideIntro}</p>
+          </div>
+          <div class="side-grid">
+            {side.map((p) => (
+              <article class="tile tile--side">
+                <a href={work(p.slug)} class="tile-link">
+                  <Cover data={p.data} size="small" lang={lang} />
+                  <p class="meta muted">
+                    <span>{p.data.title}</span>
+                    {filled(p.data.year) && <span>{p.data.year}</span>}
+                  </p>
+                  <h4>{p.data.headline}</h4>
+                </a>
+              </article>
+            ))}
+          </div>
+        </section>
+      )}
     </div>
 
     <div id="panel-visual" role="tabpanel" aria-labelledby="tab-visual" hidden>
@@ -382,6 +408,14 @@ const quote = recommendations[0];
   .tile h3 { font-size: var(--step-1); line-height: 1.25; }
   .tile-link:hover h3 { text-decoration: underline; text-decoration-thickness: 1px; }
   .tag { color: var(--accent); }
+  .side { margin-top: clamp(72px, 10vw, 128px); padding-top: 40px; border-top: 1px solid var(--line); }
+  .side-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 16px 32px; align-items: baseline; }
+  .side-head h3 { font-size: var(--step-2); line-height: 1.15; }
+  .side-head p { max-width: 60ch; margin: 0; }
+  .side-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: 40px 24px; margin-top: 40px; }
+  .tile h4 { margin: 0; font-size: var(--step-0); line-height: 1.3; font-weight: 600; }
+  .tile-link:hover h4 { text-decoration: underline; text-decoration-thickness: 1px; }
+  @media (max-width: 700px) { .side-head { grid-template-columns: 1fr; } }
 
 
   .work-head { flex-wrap: wrap; align-items: center; }

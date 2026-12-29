@@ -16,9 +16,13 @@ interface Props { lang: Lang; project: Project }
 const { lang, project } = Astro.props;
 const t = ui[lang].cs;
 
-const all = await getProjects(lang);
-const i = all.findIndex((p) => p.slug === project.slug);
-const next = all[(i + 1) % all.length];
+// Next case stays within client work or within side projects, so the two never mix.
+const sideOrder = ['strata-trading-terminal', 'finora', 'athleteos', 'rac1'];
+const isSide = (p: Project) => p.data.kind === 'side-project';
+const pool = (await getProjects(lang)).filter((p) => isSide(p) === isSide(project));
+if (isSide(project)) pool.sort((a, b) => (sideOrder.indexOf(a.slug) + 1 || 99) - (sideOrder.indexOf(b.slug) + 1 || 99));
+const i = pool.findIndex((p) => p.slug === project.slug);
+const next = pool[(i + 1) % pool.length];
 
 const { Content, headings } = await render(project);
 const toc = headings.filter((h) => h.depth === 2);
