@@ -37,6 +37,8 @@ metrics:
     label: "contrast of text on red"
     method: "Calculated with the WCAG formula. Level AA asks for 4.5 for small text"
 links:
+  - label: "Open the prototype"
+    href: https://campecha.com/prototypes/rac1/
   - label: "Current RAC1 website"
     href: https://www.rac1.cat/
 ---
@@ -163,6 +165,8 @@ In the first version, the home listed the moments of the show on air. When I rev
 ## The redesign
 
 <figure class="devices"><div class="dev-d"><p class="dev-l">Desktop</p><img src="/projects/rac1/home-desktop.webp" alt="Redesigned home on desktop: live show, a carousel of what is being discussed on air, a main story, two secondary ones, minute by minute and more news, with ad columns on both sides." loading="lazy" /></div><div class="dev-m"><p class="dev-l">Mobile</p><img src="/projects/rac1/home-mobile.webp" alt="The same home on mobile, with the live show, the list of programmes, the carousel and the news in one column." loading="lazy" /></div><figcaption>The same order in both sizes: what is on, what people are talking about and what has happened. On mobile, the player stays fixed at the bottom.</figcaption></figure>
+
+Try it yourself in the [working prototype](https://campecha.com/prototypes/rac1/): the four pages in both sizes, with the player, the moments, the carousels and the profile working. It also marks which show is on air right now, from the real schedule.
 
 ### The home: first what is on, then what happened
 

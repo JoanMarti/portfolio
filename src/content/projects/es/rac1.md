@@ -37,6 +37,8 @@ metrics:
     label: "contraste del texto sobre el rojo"
     method: "Calculado con la fórmula de WCAG. El nivel AA pide 4,5 para texto pequeño"
 links:
+  - label: "Abrir el prototipo"
+    href: https://campecha.com/prototypes/rac1/
   - label: "Web actual de RAC1"
     href: https://www.rac1.cat/
 ---
@@ -163,6 +165,8 @@ En la primera versión, la portada listaba los momentos del programa en antena. 
 ## El rediseño
 
 <figure class="devices"><div class="dev-d"><p class="dev-l">Escritorio</p><img src="/projects/rac1/home-desktop.webp" alt="Portada rediseñada en escritorio: directo, carrusel de lo que se habla en antena, noticia principal, dos secundarias, minuto a minuto y más noticias, con columnas de publicidad a los lados." loading="lazy" /></div><div class="dev-m"><p class="dev-l">Móvil</p><img src="/projects/rac1/home-mobile.webp" alt="La misma portada en móvil, con el directo, la lista de programas, el carrusel y las noticias en una columna." loading="lazy" /></div><figcaption>El mismo orden en los dos tamaños: qué suena, de qué se habla y qué ha pasado. En móvil, el reproductor se queda fijo abajo.</figcaption></figure>
+
+Puedes probarlo en el [prototipo navegable](https://campecha.com/prototypes/rac1/): las cuatro páginas en los dos tamaños, con el reproductor, los momentos, los carruseles y el perfil funcionando. Además indica qué programa está en antena ahora mismo, según la parrilla real.
 
 ### La portada: primero qué suena, después qué pasa
 

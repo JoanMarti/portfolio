@@ -37,6 +37,8 @@ metrics:
     label: "Kontrast von Text auf Rot"
     method: "Berechnet mit der WCAG-Formel. Stufe AA verlangt 4,5 für kleinen Text"
 links:
+  - label: "Prototyp öffnen"
+    href: https://campecha.com/prototypes/rac1/
   - label: "Aktuelle Website von RAC1"
     href: https://www.rac1.cat/
 ---
@@ -163,6 +165,8 @@ In der ersten Version listete die Startseite die Momente der laufenden Sendung a
 ## Das Redesign
 
 <figure class="devices"><div class="dev-d"><p class="dev-l">Desktop</p><img src="/projects/rac1/home-desktop.webp" alt="Neue Startseite auf dem Desktop: Live-Sendung, Karussell mit den Themen auf Sendung, Hauptbeitrag, zwei weitere, Minute für Minute und mehr Nachrichten, mit Werbespalten auf beiden Seiten." loading="lazy" /></div><div class="dev-m"><p class="dev-l">Mobile</p><img src="/projects/rac1/home-mobile.webp" alt="Dieselbe Startseite auf dem Handy, mit Live-Sendung, Programmliste, Karussell und Nachrichten in einer Spalte." loading="lazy" /></div><figcaption>Dieselbe Reihenfolge in beiden Grössen: was läuft, worüber gesprochen wird und was passiert ist. Auf dem Handy bleibt der Player unten fixiert.</figcaption></figure>
+
+Sie können es im [funktionierenden Prototyp](https://campecha.com/prototypes/rac1/) selbst ausprobieren: die vier Seiten in beiden Grössen, mit Player, Momenten, Karussells und Profil. Er zeigt auch, welche Sendung gerade läuft, nach dem echten Programm.
 
 ### Die Startseite: zuerst, was läuft, dann, was passiert
 
