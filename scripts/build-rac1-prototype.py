@@ -22,7 +22,6 @@ for page, (d, m, _) in PAGES.items():
 def part(name):
     s = (src / f'{name}.dc.html').read_text()
     helmet = re.search(r'<helmet>(.*?)</helmet>', s, re.S).group(1)
-    helmet = re.sub(r'<link[^>]+fonts\.googleapis[^>]+>', '', helmet)  # fonts are self-hosted
     body = re.search(r'</helmet>(.*?)</x-dc>', s, re.S).group(1)
     for k, v in LINKS.items():
         body = body.replace(f'href="{k}"', f'href="{v}"')
@@ -75,7 +74,8 @@ for page, (d, m, title) in PAGES.items():
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>{title} · RAC1, concept prototype</title>
-{FONTS}
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&family=Source+Serif+4:opsz,wght@8..60,400..700&display=swap">
 {NOTE_CSS}
 </head>
 <body>
