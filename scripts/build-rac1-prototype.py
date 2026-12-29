@@ -47,14 +47,14 @@ NOTE = """<aside class="proto-note" aria-label="About this prototype">
 </aside>"""
 
 NOTE_CSS = """<style>
-.proto-note{display:flex;flex-wrap:wrap;align-items:center;gap:4px 20px;padding:8px 24px;background:#151417;color:#fff;font:14px/1.45 Archivo,Arial,sans-serif}
+.proto-note{display:flex;flex-wrap:wrap;align-items:center;gap:4px 20px;padding:16px 24px 96px;background:#151417;color:#c9c6cc;font:13px/1.45 Archivo,Arial,sans-serif}
 .proto-note p{margin:0;flex:1 1 420px}
 .proto-note .proto-now{flex:0 1 auto;font-weight:600}
 .proto-note .proto-now i{display:inline-block;width:8px;height:8px;margin-right:8px;border-radius:50%;background:#ff4d55;vertical-align:1px}
 .proto-note a{color:#fff;font-weight:600;text-decoration:underline;text-underline-offset:3px;min-height:44px;display:inline-flex;align-items:center}
 .proto-note a:focus-visible{outline:3px solid #fff;outline-offset:2px}
-.proto-note{position:relative;z-index:20}
-@media (max-width:899px){.proto-note{padding:8px 16px;font-size:13px}.proto-note a{min-height:32px}}
+.proto-note b{color:#fff}
+@media (max-width:899px){.proto-note{padding:16px 16px 120px}}
 .visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 </style>"""
 
@@ -72,8 +72,8 @@ for page, (d, m, title) in PAGES.items():
 {NOTE_CSS}
 </head>
 <body>
-{NOTE}
 <div id="app"></div>
+{NOTE}
 <template id="d-helmet">{dh}</template>
 <template id="d-body">{db}</template>
 <template id="m-helmet">{mh}</template>
