@@ -99,11 +99,16 @@ const quote = recommendations[0];
       <h2>{t.moreCases}</h2>
       <div class="tabs" role="tablist" aria-label={t.tabs.label}>
         <button type="button" role="tab" id="tab-product" aria-controls="panel-product" aria-selected="true">
-          {t.tabs.product} <span class="count">{productWork.length}</span>
+          {t.tabs.product} <span class="count">{productWork.filter((p) => !isSide(p)).length}</span>
         </button>
         <button type="button" role="tab" id="tab-visual" aria-controls="panel-visual" aria-selected="false" tabindex="-1">
           {t.tabs.visual} <span class="count">{visualCases.length + visualWork.length}</span>
         </button>
+        {side.length > 0 && (
+          <button type="button" role="tab" id="tab-side" aria-controls="panel-side" aria-selected="false" tabindex="-1">
+            {t.tabs.side} <span class="count">{side.length}</span>
+          </button>
+        )}
       </div>
     </div>
 
@@ -146,29 +151,27 @@ const quote = recommendations[0];
         ))}
       </div>
 
-      {side.length > 0 && (
-        <section class="side" aria-labelledby="side-h">
-          <div class="side-head">
-            <h3 id="side-h">{t.sideTitle}</h3>
-            <p class="muted">{t.sideIntro}</p>
-          </div>
-          <div class="side-grid">
-            {side.map((p) => (
-              <article class="tile tile--side">
-                <a href={work(p.slug)} class="tile-link">
-                  <Cover data={p.data} size="small" lang={lang} />
-                  <p class="meta muted">
-                    <span>{p.data.title}</span>
-                    {filled(p.data.year) && <span>{p.data.year}</span>}
-                  </p>
-                  <h4>{p.data.headline}</h4>
-                </a>
-              </article>
-            ))}
-          </div>
-        </section>
-      )}
     </div>
+
+    {side.length > 0 && (
+      <div id="panel-side" role="tabpanel" aria-labelledby="tab-side" hidden>
+        <p class="muted side-intro">{t.sideIntro}</p>
+        <div class="side-grid">
+          {side.map((p) => (
+            <article class="tile tile--side">
+              <a href={work(p.slug)} class="tile-link">
+                <Cover data={p.data} size="small" lang={lang} />
+                <p class="meta muted">
+                  <span>{p.data.title}</span>
+                  {filled(p.data.year) && <span>{p.data.year}</span>}
+                </p>
+                <h3 class="side-t">{p.data.headline}</h3>
+              </a>
+            </article>
+          ))}
+        </div>
+      </div>
+    )}
 
     <div id="panel-visual" role="tabpanel" aria-labelledby="tab-visual" hidden>
       <p class="visual-intro muted">{t.visualIntro}</p>
@@ -408,18 +411,16 @@ const quote = recommendations[0];
   .tile h3 { font-size: var(--step-1); line-height: 1.25; }
   .tile-link:hover h3 { text-decoration: underline; text-decoration-thickness: 1px; }
   .tag { color: var(--accent); }
-  .side { margin-top: clamp(72px, 10vw, 128px); padding-top: 40px; border-top: 1px solid var(--line); }
-  .side-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 16px 32px; align-items: baseline; }
-  .side-head h3 { font-size: var(--step-2); line-height: 1.15; }
-  .side-head p { max-width: 60ch; margin: 0; }
-  .side-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: 40px 24px; margin-top: 40px; }
-  .tile h4 { margin: 0; font-size: var(--step-0); line-height: 1.3; font-weight: 600; }
-  .tile-link:hover h4 { text-decoration: underline; text-decoration-thickness: 1px; }
-  @media (max-width: 700px) { .side-head { grid-template-columns: 1fr; } }
+  .side-intro { max-width: 60ch; margin: 0; }
+  .side-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: 40px 24px; margin-top: 32px; }
+  .tile .side-t { margin: 0; font-size: var(--step-0); line-height: 1.3; font-weight: 600; }
+  .tile-link:hover .side-t { text-decoration: underline; text-decoration-thickness: 1px; }
 
 
   .work-head { flex-wrap: wrap; align-items: center; }
-  .tabs { display: inline-flex; gap: 4px; padding: 4px; border-radius: 999px; background: var(--paper-2); flex-wrap: wrap; }
+  .tabs { display: inline-flex; gap: 4px; padding: 4px; border-radius: 999px; background: var(--paper-2); max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tabs [role='tab'] { flex: none; white-space: nowrap; }
   .tabs [role='tab'] {
     font: inherit; font-weight: 600; font-size: var(--step--1); color: var(--muted);
     border: 0; background: transparent; padding: 8px 16px; border-radius: 999px; cursor: pointer;
